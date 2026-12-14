@@ -1,0 +1,25 @@
+{
+  "file": "/tmp/FABRICATED_demo.3ddose",
+  "shape_zyx": [
+    120,
+    40,
+    40
+  ],
+  "requested_xy_cm": [
+    0,
+    0
+  ],
+  "sampled_xy_cm": [
+    0.25,
+    0.25
+  ],
+  "sampled_dmax_cm": 1.875,
+  "relative_unc_at_dmax": 0.02,
+  "demo": true,
+  "normalization": "central depth-curve sampled maximum; no propagated normalized uncertainties",
+  "dose_units": "as stored; confirm source normalization in egslst",
+  "comparison_energy_MeV": 2.0,
+  "comparison_ssd_cm": null,
+  "comparison_reference_cm": 5.125,
+  "comparison_note": "Relative shapes only; no scatter or electron transport in kerma; normalized uncertainties not propagated"
+}

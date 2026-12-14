@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Phase-space files
+*.IAEAphsp
+*.IAEAheader
+*.egsphsp*
+phase_space/
+
+# Monte Carlo outputs
+*.3ddose
+*.egslst
+*.egsdat
+*.egslog
+*.egsrun
+*.lock
+
+# Generated results
+results/
+logs/
+
+# Medical imaging and patient data
+*.dcm
+*.dicom
+*.egsphant
+patient_data/
+clinical_data/
+trajectory_logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.zip

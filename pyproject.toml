@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dosimetry-toolkit"
+version = "0.3.0"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "matplotlib>=3.6"]
+[project.scripts]
+dosimetry = "dosimetry.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
