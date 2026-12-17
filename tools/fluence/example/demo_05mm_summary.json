@@ -1,0 +1,70 @@
+{
+  "schema": "dosimetry.fractional_fluence.v1",
+  "source_schema": "dosimetry.trajectory.v1",
+  "mlc_model_code": 3,
+  "axis_scale_code": 1,
+  "grid_shape": [
+    440,
+    800
+  ],
+  "dx_mm": 0.5,
+  "dy_mm": 0.5,
+  "motion_step_mm": 0.25,
+  "units": "MU-weighted projected geometric open-area fraction (MU), not particle fluence or dose",
+  "coordinate_convention": "x and y native aperture axes, nominal isocentric widths; y increases with original pair ID; not IEC patient coordinates",
+  "interval_model": "linear leaf and jaw positions; uniform MU per observed interval; midpoint quadrature",
+  "hold_policy": "retain all positive MU increments; flag those touching nonzero hold code",
+  "warnings": [],
+  "actual": {
+    "mu_initial": 0.0,
+    "mu_final": 100.0,
+    "net_observed_mu": 100.0,
+    "integrated_positive_mu": 100.0,
+    "tiny_negative_mu_removed": -0.0,
+    "positive_intervals": 2,
+    "positive_mu_touching_nonzero_hold": 0.0,
+    "quadrature_samples": 2,
+    "max_substeps_used": 1,
+    "aperture_area_mu_mm2": 250020.0,
+    "grid_integral_mu_mm2": 250020.0,
+    "outside_grid_area_mu_mm2": 0.0,
+    "spatial_conservation_error_mu_mm2": 0.0,
+    "temporal_refinement": {
+      "half_step_mm": 0.125,
+      "max_abs_pixel_change_mu": 0.0,
+      "rms_pixel_change_mu": 0.0,
+      "area_integral_change_mu_mm2": 0.0,
+      "refined_quadrature_samples": 2
+    },
+    "max_pixel_mu": 100.0
+  },
+  "expected": {
+    "mu_initial": 0.0,
+    "mu_final": 100.0,
+    "net_observed_mu": 100.0,
+    "integrated_positive_mu": 100.0,
+    "tiny_negative_mu_removed": -0.0,
+    "positive_intervals": 2,
+    "positive_mu_touching_nonzero_hold": 0.0,
+    "quadrature_samples": 2,
+    "max_substeps_used": 1,
+    "aperture_area_mu_mm2": 250000.0,
+    "grid_integral_mu_mm2": 250000.0,
+    "outside_grid_area_mu_mm2": 0.0,
+    "spatial_conservation_error_mu_mm2": 0.0,
+    "temporal_refinement": {
+      "half_step_mm": 0.125,
+      "max_abs_pixel_change_mu": 0.0,
+      "rms_pixel_change_mu": 0.0,
+      "area_integral_change_mu_mm2": 0.0,
+      "refined_quadrature_samples": 2
+    },
+    "max_pixel_mu": 100.0
+  },
+  "difference": {
+    "max_abs_pixel_mu": 6.00000000000005,
+    "rms_pixel_mu": 0.03370999312316228,
+    "signed_area_integral_mu_mm2": 20.000000000000018
+  },
+  "source_kind": "parser_export"
+}

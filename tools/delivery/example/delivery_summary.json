@@ -1,0 +1,160 @@
+{
+  "schema": "dosimetry.dynamic_delivery.v1",
+  "source_schema": "dosimetry.trajectory.v1",
+  "source_log_version": 2.1,
+  "mlc_model_code": 3,
+  "axis_scale_code": 1,
+  "axis_scale_documented": true,
+  "axis_scale_verified": false,
+  "experimental_scale3_override": false,
+  "snapshot_count": 7,
+  "interval_count": 6,
+  "segment_count": 3,
+  "nominal_span_s": 0.12,
+  "scalar_axes": [
+    "gantry_deg",
+    "collimator_deg",
+    "couch_rotation_deg",
+    "couch_vertical_mm",
+    "couch_longitudinal_mm",
+    "couch_lateral_mm",
+    "jaw_x1_mm",
+    "jaw_x2_mm",
+    "jaw_y1_mm",
+    "jaw_y2_mm",
+    "mu",
+    "beam_hold",
+    "control_point",
+    "carriage_a_mm",
+    "carriage_b_mm"
+  ],
+  "interval_policy": "All consecutive snapshot pairs retained; first sample has no prior interval.",
+  "cp_grouping": {
+    "reference": "log-expected",
+    "mode": "floor",
+    "assignment": "reference left-endpoint CP bin, contiguous runs; boundary intervals stay with starting bin",
+    "actual_expected_common_reference": true,
+    "reference_bin_transition_intervals": 3,
+    "actual_expected_raw_cp_start_mismatch_intervals": 0
+  },
+  "angle_policy": "native degrees; shortest signed local arcs; unwrapped series continuous by assumption; no patient IEC transformation",
+  "sampling_policy": "draw interval by positive delta MU, then uniform fraction within interval; interpolate geometry linearly; CP labels not interpolated",
+  "units": "mm and degrees in native log conventions; MU is an observed machine monitor quantity, not particle count or dose",
+  "warnings": [],
+  "actual": {
+    "mu_start": 0.0,
+    "mu_end": 4.0,
+    "positive_mu": 4.0,
+    "signed_mu": 4.0,
+    "tiny_negative_mu_removed": -0.0,
+    "positive_intervals": 5,
+    "zero_weight_intervals": 1,
+    "positive_mu_touching_nonzero_hold": 0.8,
+    "positive_mu_in_ambiguous_angle_intervals": 0.0,
+    "positive_mu_crossing_raw_cp_label": 2.3
+  },
+  "expected": {
+    "mu_start": 0.0,
+    "mu_end": 4.0,
+    "positive_mu": 4.0,
+    "signed_mu": 4.0,
+    "tiny_negative_mu_removed": -0.0,
+    "positive_intervals": 5,
+    "zero_weight_intervals": 1,
+    "positive_mu_touching_nonzero_hold": 0.8,
+    "positive_mu_in_ambiguous_angle_intervals": 0.0,
+    "positive_mu_crossing_raw_cp_label": 2.3
+  },
+  "source_kind": "synthetic_demo",
+  "sampled_states": {
+    "actual": {
+      "sample_count": 3000,
+      "seed": 42,
+      "sum_state_weight_mu": 4.000000000000001,
+      "mean_aperture_area_mm2": 1774.6821586538733
+    },
+    "expected": {
+      "sample_count": 3000,
+      "seed": 42,
+      "sum_state_weight_mu": 4.000000000000001,
+      "mean_aperture_area_mm2": 1772.6821586538733
+    }
+  },
+  "segment_fluence": [
+    {
+      "segment_id": 0,
+      "resolution_mm": 0.5,
+      "motion_step_mm": 0.25,
+      "axis_scale_code": 1,
+      "coordinate_convention": "native log aperture axes, not patient frame; geometric diagnostic only",
+      "actual": {
+        "segment_mu": 1.2,
+        "quadrature_samples": 8,
+        "max_substeps_used": 4,
+        "aperture_area_mu_mm2": 1977.3999999999992,
+        "grid_integral_mu_mm2": 1977.3999999999992,
+        "outside_grid_area_mu_mm2": 0.0,
+        "spatial_conservation_error_mu_mm2": 0.0
+      },
+      "expected": {
+        "segment_mu": 1.2,
+        "quadrature_samples": 8,
+        "max_substeps_used": 4,
+        "aperture_area_mu_mm2": 1975.0,
+        "grid_integral_mu_mm2": 1974.999999999999,
+        "outside_grid_area_mu_mm2": 0.0,
+        "spatial_conservation_error_mu_mm2": -9.094947017729282e-13
+      }
+    },
+    {
+      "segment_id": 1,
+      "resolution_mm": 0.5,
+      "motion_step_mm": 0.25,
+      "axis_scale_code": 1,
+      "coordinate_convention": "native log aperture axes, not patient frame; geometric diagnostic only",
+      "actual": {
+        "segment_mu": 0.8,
+        "quadrature_samples": 4,
+        "max_substeps_used": 4,
+        "aperture_area_mu_mm2": 1421.6,
+        "grid_integral_mu_mm2": 1421.6000000000004,
+        "outside_grid_area_mu_mm2": 0.0,
+        "spatial_conservation_error_mu_mm2": 4.547473508864641e-13
+      },
+      "expected": {
+        "segment_mu": 0.8,
+        "quadrature_samples": 4,
+        "max_substeps_used": 4,
+        "aperture_area_mu_mm2": 1420.0,
+        "grid_integral_mu_mm2": 1420.0000000000005,
+        "outside_grid_area_mu_mm2": 0.0,
+        "spatial_conservation_error_mu_mm2": 4.547473508864641e-13
+      }
+    },
+    {
+      "segment_id": 2,
+      "resolution_mm": 0.5,
+      "motion_step_mm": 0.25,
+      "axis_scale_code": 1,
+      "coordinate_convention": "native log aperture axes, not patient frame; geometric diagnostic only",
+      "actual": {
+        "segment_mu": 2.0,
+        "quadrature_samples": 8,
+        "max_substeps_used": 4,
+        "aperture_area_mu_mm2": 3703.9999999999986,
+        "grid_integral_mu_mm2": 3704.0,
+        "outside_grid_area_mu_mm2": 0.0,
+        "spatial_conservation_error_mu_mm2": 1.3642420526593924e-12
+      },
+      "expected": {
+        "segment_mu": 2.0,
+        "quadrature_samples": 8,
+        "max_substeps_used": 4,
+        "aperture_area_mu_mm2": 3700.0,
+        "grid_integral_mu_mm2": 3700.0,
+        "outside_grid_area_mu_mm2": 0.0,
+        "spatial_conservation_error_mu_mm2": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+segment_id,reference_cp_bin,first_interval,last_interval,first_snapshot,last_snapshot,t0_s,t1_s,interval_count,reference_bin_transition_intervals,mu_actual,positive_intervals_actual,gantry_start_deg_actual,gantry_end_deg_actual,gantry_unwrapped_change_deg_actual,collimator_start_deg_actual,collimator_end_deg_actual,mu_expected,positive_intervals_expected,gantry_start_deg_expected,gantry_end_deg_expected,gantry_unwrapped_change_deg_expected,collimator_start_deg_expected,collimator_end_deg_expected,mu_difference
+0,0.0,0,1,0,2,0.0,0.04,2,1,1.2,2,358.0,0.0,2.0,15.0,15.0,1.2,2,358.0,0.0,2.0,15.0,15.0,0.0
+1,1.0,2,3,2,4,0.04,0.08,2,1,0.8,1,0.0,2.0,2.0,15.0,15.0,0.8,1,0.0,2.0,2.0,15.0,15.0,0.0
+2,2.0,4,5,4,6,0.08,0.12,2,1,2.0,2,2.0,4.0,2.0,15.0,15.0,2.0,2,2.0,4.0,2.0,15.0,15.0,0.0

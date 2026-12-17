@@ -1,0 +1,20 @@
+{
+  "subdivision_x": 2,
+  "subdivision_y": 2,
+  "comparison": "fine area-weighted onto coarse grid",
+  "actual": {
+    "max_abs_pixel_change_mu": 0.0,
+    "rms_pixel_change_mu": 0.0,
+    "signed_area_integral_change_mu_mm2": 0.0
+  },
+  "expected": {
+    "max_abs_pixel_change_mu": 0.0,
+    "rms_pixel_change_mu": 0.0,
+    "signed_area_integral_change_mu_mm2": 0.0
+  },
+  "difference": {
+    "max_abs_pixel_change_mu": 0.0,
+    "rms_pixel_change_mu": 0.0,
+    "signed_area_integral_change_mu_mm2": 0.0
+  }
+}
