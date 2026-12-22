@@ -1,19 +1,15 @@
-# Dynamic delivery MP4 exporter
+# Delivery MP4 export
 
-Add-on for the installed Dynamic_Delivery_v01 module. Extract this ZIP
-directly into your existing `tools/delivery` directory, alongside
-`reconstruct_delivery.py`. It does not alter that module or your data.
+Install FFmpeg with H.264 support. Use a retained [mapped viewer session](../linac-viewer/README.md) for DICOM-frame axes. The movie shows the aperture in its collimator frame. Add `--rp-angles` to display the static RP collimator angle. Mapped input is never passed through the native log transform again.
 
 ```bash
-conda activate dosimetry
-cd ~/projects/dev/dosimetry/dosimetry_toolkit_v03
-unzip ~/Downloads/Delivery_MP4_Exporter.zip -d tools/delivery
-sudo apt install ffmpeg
+python tools/delivery/animate_delivery.py --session ../trajectory_results/review/session.json \
+    --beam-number 1 --out ../trajectory_results/beam1.mp4 --fps 30 --speed 4
 ```
 
-If FFmpeg is already installed, skip the last command; confirm with
-`ffmpeg -version`. This uses the existing Python NumPy/Matplotlib
-dependencies and FFmpeg's H.264 encoder (libx264).
+## Native mode
+
+The following mode preserves the original log convention. It remains available for older delivery files.
 
 ## Animate your existing delivery
 

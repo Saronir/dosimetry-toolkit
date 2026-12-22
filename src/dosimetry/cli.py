@@ -134,8 +134,10 @@ def main():
     from .convergence import convergence
     b=sub.add_parser('convergence',help='Compare matching dose grids from different history counts')
     b.add_argument('files',type=Path,nargs='+'); b.add_argument('--histories',type=int,nargs='+',required=True); b.add_argument('--out',type=Path,required=True); b.add_argument('--threshold',type=float,default=.5); b.add_argument('--detector-width',type=float,default=1.5); b.set_defaults(func=convergence)
+    from .head.cli import register
+    register(sub)
     a=p.parse_args()
-    if a.command in ('benchmark','dose','demo-dose','run','performance','convergence'):
+    if a.command in ('benchmark','dose','demo-dose','run','performance','convergence','head','head-check'):
         a.func(a); return
     if not np.isfinite(a.max_depth+a.depth_step+a.density) or min(a.max_depth,a.depth_step,a.density)<=0: p.error('Depth and density settings must be positive')
     if a.command=='synthetic' and a.weights is not None and a.energies is None: p.error('--weights requires --energies')

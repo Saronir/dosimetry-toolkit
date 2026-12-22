@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "source_control_points": 178,
+  "snapshot_count": 5651,
+  "expected_match": {
+    "matched_control_points": 178,
+    "plan_control_points": 178,
+    "skipped": {
+      "repeated_plan_weight": 0,
+      "log_plateau_at_target": 0,
+      "outside_log_range": 0
+    },
+    "plan_mu": 2624.618,
+    "expected_mu_relative_difference": -3.007134038113257e-06,
+    "gantry_deg": {
+      "rms": 1.826893484850172e-12,
+      "max_abs": 7.219114195322618e-12,
+      "mean_signed": 6.706246045376226e-15,
+      "compared_values": 178
+    },
+    "X": {
+      "rms": 1.5527075526467431e-15,
+      "max_abs": 7.105427357601002e-15,
+      "mean_signed": -9.979532805619384e-17,
+      "compared_values": 356
+    },
+    "Y": {
+      "rms": 1.6841478012707156e-15,
+      "max_abs": 7.105427357601002e-15,
+      "mean_signed": 7.983626244495507e-17,
+      "compared_values": 356
+    },
+    "MLCX": {
+      "rms": 3.4260701359919924e-05,
+      "max_abs": 8.097569841680752e-05,
+      "mean_signed": -1.5680441603845273e-06,
+      "compared_values": 21360
+    }
+  },
+  "roundtrip": {
+    "actual": {
+      "numeric_roundtrip_passed": true,
+      "clinical_validation": false,
+      "control_points": 5651,
+      "final_mu": 2624.59204102,
+      "zero_mu_intervals": 1,
+      "maximum_absolute_residuals": {
+        "cumulative_mu": 5.625679477816448e-09,
+        "gantry_deg": 4.997957603336545e-10,
+        "collimator_deg": 0.0,
+        "couch_rotation_deg": 0.0,
+        "device_ASYMX_positions_mm": 0.0,
+        "device_ASYMY_positions_mm": 0.0,
+        "device_MLCX_positions_mm": 5.000089231543825e-11
+      },
+      "file_bytes": 11326346
+    },
+    "expected": {
+      "numeric_roundtrip_passed": true,
+      "clinical_validation": false,
+      "control_points": 5651,
+      "final_mu": 2624.61010742,
+      "zero_mu_intervals": 1,
+      "maximum_absolute_residuals": {
+        "cumulative_mu": 3.166860551573336e-09,
+        "gantry_deg": 4.999094471713761e-10,
+        "collimator_deg": 0.0,
+        "couch_rotation_deg": 0.0,
+        "device_ASYMX_positions_mm": 0.0,
+        "device_ASYMY_positions_mm": 0.0,
+        "device_MLCX_positions_mm": 5.000089231543825e-11
+      },
+      "file_bytes": 11319538
+    }
+  },
+  "runtime_seconds": 28.281781586999955
+}

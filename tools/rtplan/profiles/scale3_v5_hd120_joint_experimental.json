@@ -1,0 +1,85 @@
+{
+  "schema": "dosimetry.coordinate_profile.v1",
+  "name": "scale3_v5_hd120_joint_experimental",
+  "status": "experimental",
+  "log_version": 5.0,
+  "axis_scale_code": 3,
+  "mlc_model_code": 3,
+  "mappings": {
+    "gantry_deg": {
+      "sign": -1,
+      "offset_deg": 180
+    },
+    "collimator_deg": {
+      "sign": -1,
+      "offset_deg": 180
+    },
+    "couch_rotation_deg": {
+      "sign": -1,
+      "offset_deg": 180
+    },
+    "X": {
+      "swap": false,
+      "first_sign": -1,
+      "second_sign": 1
+    },
+    "Y": {
+      "swap": false,
+      "first_sign": -1,
+      "second_sign": 1
+    },
+    "MLCX": {
+      "dicom_bank1_log_bank": 2,
+      "dicom_bank2_log_bank": 1,
+      "reverse_pairs_in_both_banks": false,
+      "bank1_sign": -1,
+      "bank2_sign": 1
+    }
+  },
+  "static_template_axes": [
+    "collimator_deg",
+    "couch_rotation_deg"
+  ],
+  "ambiguous_angle_candidates": {},
+  "diagnostic_guards": {
+    "min_matched_fraction": 0.9,
+    "max_relative_mu_difference": 0.001,
+    "max_gantry_rms_deg": 0.1,
+    "max_jaw_rms_mm": 0.2,
+    "max_mlc_rms_mm": 0.25,
+    "max_static_angle_difference_deg": 0.2,
+    "max_static_translation_difference_mm": 0.5
+  },
+  "notes": [
+    "Distinct pooled candidate winners from multiple plan/log comparisons, not a vendor specification or physical validation.",
+    "Static collimator and couch geometry remain copied from each original beam; candidate coordinates retained separately.",
+    "MLC model and limits retained from the base profile; log metadata and actual leaf widths must match at runtime.",
+    "Diagnostic guards are software screening limits, not clinical QA tolerances."
+  ],
+  "mapping_evidence": {
+    "beam_numbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fraction_group_number": 1,
+    "joint_best_rms": {
+      "gantry_deg": 0.0028852343043329017,
+      "collimator_deg": 0.0,
+      "couch_rotation_deg": 0.03992737239183461,
+      "X": 1.7664958770721762e-06,
+      "Y": 1.8232827384163263e-06,
+      "MLCX": 0.028209000320695628
+    },
+    "joint_runner_up_rms": {
+      "gantry_deg": 89.99996278480437,
+      "collimator_deg": 90.0,
+      "couch_rotation_deg": 89.96860605495678,
+      "X": 15.840803492852567,
+      "Y": 20.156498617613686,
+      "MLCX": 5.985491373464029
+    },
+    "coordinate_mapping_verified": false
+  }
+}

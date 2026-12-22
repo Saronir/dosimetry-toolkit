@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Export native dynamic delivery state to MP4 using Matplotlib and FFmpeg."""
+"""Export native delivery or mapped viewer snapshots to MP4."""
 from __future__ import annotations
 
 import argparse
+import json
+import hashlib
+import xml.etree.ElementTree as ET
 import math
 import shutil
 import subprocess
@@ -44,6 +47,68 @@ def load_delivery(path):
     if a["leaf_pair_edges_mm"].shape!=(61,) or np.any(np.diff(a["leaf_pair_edges_mm"])<=0):
         raise ValueError("Invalid MLC pair edges")
     return a
+
+
+def load_session(path, beam_number, rp_angles=False):
+    """Read the same verified, signed streams as the Qt viewer. No native transform."""
+    path = Path(path)
+    info = json.loads(path.read_text())
+    if (info["schema"] != "dosimetry.viewer.v1" or info["clinical_use"] is not False or
+            info["coordinate_mapping_verified"] is not False or
+            info["profile"] != "scale3_v5_hd120_joint_experimental"):
+        raise ValueError("Expected experimental HD120 viewer session")
+    rows = [b for b in info["beams"] if b["number"] == beam_number]
+    if len(rows) != 1:
+        raise ValueError("Beam absent or duplicated in viewer session")
+    spec = rows[0]
+    root = path.parent / f"beam_{beam_number:04d}"
+
+    def verify(name, sha):
+        src = root / name
+        if hashlib.sha256(src.read_bytes()).hexdigest() != sha:
+            raise ValueError(f"Modified session file: {name}")
+        return src
+
+    xml = verify("machine.xml", spec["machine_sha256"])
+    edges = np.array(ET.parse(xml).find("leaves").get("edges").split(), float)
+    if edges.shape != (61,) or not np.allclose(np.diff(edges), [5]*14+[2.5]*32+[5]*14, rtol=0, atol=1e-6):
+        raise ValueError("Invalid HD120 boundaries")
+    a = {"leaf_pair_edges_mm": edges, "beam_number": beam_number, "rp_angles": rp_angles}
+    for kind in ("expected", "actual"):
+        src = verify(kind + ".csv", spec[kind]["sha256"])
+        f = np.loadtxt(src, delimiter=",", skiprows=1, ndmin=2)
+        if f.shape != (spec["snapshots"], 132) or len(f) < 2 or not np.isfinite(f).all():
+            raise ValueError("Invalid mapped snapshot stream")
+        if np.any(np.diff(f[:, 0]) <= 0) or np.any(np.diff(f[:, 1]) < 0):
+            raise ValueError("Invalid mapped time or MU sequence")
+        if "time_s" in a and not np.array_equal(a["time_s"], f[:, 0]):
+            raise ValueError("Mismatched log snapshot times")
+        if rp_angles:
+            f[:, 3:5] = [spec["static_collimator_deg"], spec["static_couch_deg"]]
+        a["time_s"] = f[:, 0]
+        a["mu_" + kind] = f[:, 1]
+        a[kind] = f
+    return a
+
+
+def movie_states(a, idx, frac, kind):
+    if "beam_number" not in a:
+        q = interpolate_states(a, idx, frac, kind)
+        q["left"], q["right"] = -q["mlc_mm"][:, 60:], q["mlc_mm"][:, :60]
+        return q
+    rows = a[kind]
+    f = rows[idx] + frac[:, None] * (rows[idx+1] - rows[idx])
+    edges = a["leaf_pair_edges_mm"]
+    # Adapt only the first jaw in each pair to the legacy plotter's distance fields.
+    q = dict(mu=f[:, 1], gantry_deg=f[:, 2] % 360, collimator_deg=f[:, 3] % 360,
+             jaw_x1_mm=-f[:, 5], jaw_x2_mm=f[:, 6], jaw_y1_mm=-f[:, 7], jaw_y2_mm=f[:, 8],
+             left=f[:, 10:70], right=f[:, 70:130])
+    l = q["aperture_left_mm"] = np.maximum(q["left"], f[:, 5:6])
+    r = q["aperture_right_mm"] = np.minimum(q["right"], f[:, 6:7])
+    b = q["aperture_y_lower_mm"] = np.maximum(edges[:-1], f[:, 7:8])
+    t = q["aperture_y_upper_mm"] = np.minimum(edges[1:], f[:, 8:9])
+    q["aperture_open_area_mm2"] = np.sum(np.maximum(0.,r-l)*np.maximum(0.,t-b),axis=1)
+    return q
 
 
 def demo_delivery():
@@ -119,7 +184,8 @@ def render(a,out,start,end,speed=4.,fps=30,width=1280,height=720,full_field=Fals
     if not isinstance(fps,int) or not 1<=fps<=120: raise ValueError("FPS must be an integer 1–120")
     if not 0<=crf<=40: raise ValueError("CRF must be 0–40")
     t,idx,f=frame_schedule(a["time_s"],start,end,speed,fps)
-    states={kind:interpolate_states(a,idx,f,kind) for kind in ("expected","actual")}
+    mapped = "beam_number" in a
+    states={kind:movie_states(a,idx,f,kind) for kind in ("expected","actual")}
     if not all(np.isfinite(v).all() for s in states.values() for v in s.values() if np.issubdtype(v.dtype,np.number)):
         raise ValueError("Non-finite interpolated state")
     x0,x1,y0,y1=plot_limits(a,states,full_field)
@@ -131,6 +197,9 @@ def render(a,out,start,end,speed=4.,fps=30,width=1280,height=720,full_field=Fals
                        height_ratios=[3.3,1.15],width_ratios=[1.,1.,.78])
     fig.text(.066,.955,"Dynamic delivery | aperture playback",color=ink,fontsize=18,weight="bold",va="center")
     label="SYNTHETIC DEMO" if synthetic else "Native log coordinates · geometry unverified"
+    if mapped:
+        policy = "RP static angles" if a["rp_angles"] else "Mapped log angles"
+        label = f"Beam {a['beam_number']} · {policy} · experimental"
     fig.text(.066,.914,f"{label} · not physical fluence or dose",color=muted,fontsize=10,va="center")
     frame_info=fig.text(.965,.955,"",color=ink,fontsize=12,ha="right",va="center")
     frame_detail=fig.text(.965,.914,"",color=muted,fontsize=10,ha="right",va="center")
@@ -146,8 +215,8 @@ def render(a,out,start,end,speed=4.,fps=30,width=1280,height=720,full_field=Fals
     for j,(kind,color) in enumerate((("expected",expected),("actual",actual))):
         ax=fig.add_subplot(gs[0,j]); style(ax)
         ax.set_xlim(x0,x1);ax.set_ylim(y0,y1);ax.set_aspect("equal",adjustable="box")
-        ax.set_xlabel("Native aperture x (mm)",fontsize=9)
-        if j==0:ax.set_ylabel("Native pair-axis y (mm)",fontsize=9)
+        ax.set_xlabel("MLCX x (mm)" if mapped else "Native aperture x (mm)",fontsize=9)
+        if j==0:ax.set_ylabel("MLCX y (mm)" if mapped else "Native pair-axis y (mm)",fontsize=9)
         ax.xaxis.set_major_locator(MaxNLocator(5));ax.yaxis.set_major_locator(MaxNLocator(6))
         ax.set_title("Log-expected" if kind=="expected" else "Log-recorded",color=color,fontsize=12,loc="left",pad=8,weight="bold")
         left=PolyCollection([],facecolor=leaf_a,edgecolor=bg,linewidth=.35,zorder=2)
@@ -162,7 +231,7 @@ def render(a,out,start,end,speed=4.,fps=30,width=1280,height=720,full_field=Fals
         art[kind]=(left,right,opening,shades,outline,info)
     dial=fig.add_subplot(gs[0,2]); dial.set_facecolor(bg);dial.set_aspect("equal")
     dial.set_xlim(-1.31,1.31);dial.set_ylim(-1.55,1.32);dial.axis("off")
-    dial.set_title("Native gantry angle",color=ink,fontsize=12,loc="left",pad=8,weight="bold")
+    dial.set_title("Mapped gantry angle" if mapped else "Native gantry angle",color=ink,fontsize=12,loc="left",pad=8,weight="bold")
     dial.add_patch(Circle((0,0),1.,fill=False,edgecolor=grid,linewidth=2))
     for degree in range(0,360,30):
         r=math.radians(degree);v=np.array([math.sin(r),math.cos(r)])
@@ -188,8 +257,7 @@ def render(a,out,start,end,speed=4.,fps=30,width=1280,height=720,full_field=Fals
     def update(frame):
         for kind in states:
             q=states[kind];l,r,op,shade,outline,info=art[kind]
-            mlc=q["mlc_mm"][frame]
-            le=np.clip(-mlc[60:],x0,x1);re=np.clip(mlc[:60],x0,x1)
+            le=np.clip(q["left"][frame],x0,x1);re=np.clip(q["right"][frame],x0,x1)
             l.set_verts(rect_vertices(x0,le,pe[:-1],pe[1:]))
             r.set_verts(rect_vertices(re,x1,pe[:-1],pe[1:]))
             ox0=np.clip(q["aperture_left_mm"][frame],x0,x1);ox1=np.clip(q["aperture_right_mm"][frame],x0,x1)
@@ -217,10 +285,13 @@ def render(a,out,start,end,speed=4.,fps=30,width=1280,height=720,full_field=Fals
         dot0.set_data([t[frame]],[qe["mu"][frame]])
         dot1.set_data([t[frame]],[qa["mu"][frame]])
         frame_info.set_text(f"{t[frame]:.2f} / {end:.2f} s  ·  {speed:g}× playback")
-        frame_detail.set_text(f"Segment {qa['segment_id'][frame]}  ·  ref CP bin {qa['reference_cp_bin'][frame]:g}  ·  {qa['mu'][frame]:.2f} MU")
+        if mapped:
+            frame_detail.set_text(f"HD120   ·   {qa['mu'][frame]:.2f} MU")
+        else:
+            frame_detail.set_text(f"Segment {qa['segment_id'][frame]}  ·  ref CP bin {qa['reference_cp_bin'][frame]:g}  ·  {qa['mu'][frame]:.2f} MU")
 
     writer=FFMpegWriter(fps=fps,codec="libx264",bitrate=-1,
-        metadata={"title":"Native log aperture playback","comment":"Research visualization, not patient-coordinate geometry or dose"},
+        metadata={"title":"Mapped aperture playback" if mapped else "Native log aperture playback","comment":"Research visualization, not patient-coordinate geometry or dose"},
         extra_args=["-pix_fmt","yuv420p","-crf",str(crf),"-preset","fast","-movflags","+faststart"])
     # Render into a private same-filesystem staging directory; never leave incomplete output.
     out=Path(out).expanduser().absolute()
@@ -248,6 +319,9 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     g=p.add_mutually_exclusive_group(required=True)
     g.add_argument("--delivery",type=Path,help="Existing dynamic delivery.npz")
+    g.add_argument("--session",type=Path,help="Mapped viewer session.json")
+    p.add_argument("--beam-number",type=int,help="Beam number in a mapped session")
+    p.add_argument("--rp-angles",action="store_true",help="Show static RP collimator for mapped input")
     g.add_argument("--demo",action="store_true",help="Synthetic moving aperture and arc")
     p.add_argument("--out",type=Path,required=True,help="New .mp4 output path")
     p.add_argument("--fps",type=int,default=30)
@@ -260,7 +334,12 @@ def main(argv=None):
     if args.out.suffix.lower()!=".mp4":p.error("--out must end in .mp4")
     if args.out.expanduser().exists():p.error("Output exists, choose a new filename")
     try:
-        a=demo_delivery() if args.demo else load_delivery(args.delivery.expanduser())
+        if args.session:
+            if not args.beam_number: p.error("--session requires --beam-number")
+            a=load_session(args.session.expanduser(), args.beam_number, args.rp_angles)
+        else:
+            if args.beam_number is not None or args.rp_angles: p.error("Beam and angle options require --session")
+            a=demo_delivery() if args.demo else load_delivery(args.delivery.expanduser())
         times=a["time_s"]
         start=float(times[0]) if args.start_s is None else args.start_s
         end=float(times[-1]) if args.end_s is None else args.end_s

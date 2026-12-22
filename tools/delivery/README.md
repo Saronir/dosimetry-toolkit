@@ -189,9 +189,9 @@ An end-to-end synthetic fixture exported by the previous parser (with
 simulated v5.0/code-3 metadata) was tested using the same CLI. The user's
 target binary was not available for independent validation.
 
-No transport, leaf transmission, head scatter, dose, planned DICOM comparison,
-physical validation, or clinical acceptance criteria are included. The
-C++ visualization program is not modified; the CSV is a proposed playback
-data interface for its next development phase.
+This module keeps the native trajectory convention. Its playback CSV cannot
+be opened directly as a signed viewer session. Use the [viewer adapter](../linac-viewer/README.md)
+with the source RP and logs or the full mapped arrays. Delivery sampling
+does not model transmission, scatter or dose and has no clinical acceptance criteria.
 
 Reference: https://pylinac.readthedocs.io/en/latest/log_analyzer.html

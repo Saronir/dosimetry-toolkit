@@ -1,0 +1,181 @@
+{
+  "synthetic": true,
+  "beam_count": 4,
+  "source_cp_counts": [
+    178,
+    98,
+    98,
+    98
+  ],
+  "snapshot_counts": [
+    5651,
+    2850,
+    2874,
+    2998
+  ],
+  "total_snapshots": 14373,
+  "joint_distinct_winners": true,
+  "roundtrip": {
+    "expected": {
+      "schema": "dosimetry.full_plan_validation.v1",
+      "clinical_validation": false,
+      "numeric_roundtrip_passed": true,
+      "kind": "expected",
+      "fraction_group_number": 1,
+      "beam_count": 4,
+      "fractions": 1,
+      "beams": {
+        "1": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 5651,
+          "final_mu": 2624.612,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 1.3010321708861738e-09,
+            "gantry_deg": 4.998241820430849e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        },
+        "2": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 2850,
+          "final_mu": 1318.0,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.588152245967649e-10,
+            "gantry_deg": 4.997957603336545e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        },
+        "3": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 2874,
+          "final_mu": 1329.395,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.646132533205673e-10,
+            "gantry_deg": 4.998526037525153e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        },
+        "4": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 2998,
+          "final_mu": 1388.159,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.939444574527442e-10,
+            "gantry_deg": 4.989146873413119e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        }
+      },
+      "total_control_points": 14373,
+      "total_mu": 6660.166,
+      "mapped_total_mu": 6660.166,
+      "total_mu_residual": 0.0,
+      "file_bytes": 28813950
+    },
+    "actual": {
+      "schema": "dosimetry.full_plan_validation.v1",
+      "clinical_validation": false,
+      "numeric_roundtrip_passed": true,
+      "kind": "actual",
+      "fraction_group_number": 1,
+      "beam_count": 4,
+      "fractions": 1,
+      "beams": {
+        "1": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 5651,
+          "final_mu": 2624.606,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 1.3014869182370603e-09,
+            "gantry_deg": 4.999662905902369e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        },
+        "2": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 2850,
+          "final_mu": 1317.994,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.588152245967649e-10,
+            "gantry_deg": 4.997389169147937e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        },
+        "3": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 2874,
+          "final_mu": 1329.389,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.648406269960105e-10,
+            "gantry_deg": 4.993125912733376e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        },
+        "4": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "control_points": 2998,
+          "final_mu": 1388.153,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.938307706150226e-10,
+            "gantry_deg": 4.994262781110592e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          }
+        }
+      },
+      "total_control_points": 14373,
+      "total_mu": 6660.142,
+      "mapped_total_mu": 6660.142,
+      "total_mu_residual": 0.0,
+      "file_bytes": 28824788
+    }
+  },
+  "runtime_seconds": 72.94215652599996
+}

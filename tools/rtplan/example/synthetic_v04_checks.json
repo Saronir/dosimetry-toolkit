@@ -1,0 +1,819 @@
+{
+  "synthetic_only": true,
+  "generator": "tools/rtplan/tests/roundtrip_phantom.py --size-matched --write-synthetic",
+  "pydicom_versions_with_identical_readback_reports": [
+    "2.4.5",
+    "3.0.2"
+  ],
+  "dciodvfy": {
+    "tested_exports": 8,
+    "output_per_file": "RTPlan",
+    "diagnostics": []
+  },
+  "reports": {
+    "full_actual": {
+      "schema": "dosimetry.full_plan_validation.v1",
+      "clinical_validation": false,
+      "numeric_roundtrip_passed": true,
+      "kind": "actual",
+      "fraction_group_number": 1,
+      "beam_count": 4,
+      "fractions": 1,
+      "beams": {
+        "1": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 5649,
+            "CC": 1,
+            "NONE": 0
+          },
+          "gantry_reversals": 2,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 1,
+          "minimum_leaf_gap_mm": -0.003,
+          "control_points": 5651,
+          "final_mu": 2624.606,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 1.3014869182370603e-09,
+            "gantry_deg": 4.999662905902369e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "2": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 1,
+            "CC": 2848,
+            "NONE": 0
+          },
+          "gantry_reversals": 2,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 1,
+          "minimum_leaf_gap_mm": -0.003,
+          "control_points": 2850,
+          "final_mu": 1317.994,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.588152245967649e-10,
+            "gantry_deg": 4.999947122996673e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "3": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 1,
+            "CC": 2872,
+            "NONE": 0
+          },
+          "gantry_reversals": 2,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 1,
+          "minimum_leaf_gap_mm": -0.003,
+          "control_points": 2874,
+          "final_mu": 1329.389,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.648406269960105e-10,
+            "gantry_deg": 4.999378688808065e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "4": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 2996,
+            "CC": 1,
+            "NONE": 0
+          },
+          "gantry_reversals": 2,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 1,
+          "minimum_leaf_gap_mm": -0.003,
+          "control_points": 2998,
+          "final_mu": 1388.153,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.938307706150226e-10,
+            "gantry_deg": 4.994262781110592e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        }
+      },
+      "total_control_points": 14373,
+      "total_mu": 6660.142,
+      "mapped_total_mu": 6660.142,
+      "total_mu_residual": 0.0,
+      "missing_type2_attributes": [],
+      "representation": "full_resolution",
+      "beams_without_saved_map_hashes": [],
+      "source_snapshot_count": 14373,
+      "backend_acceptance_verified": false
+    },
+    "full_expected": {
+      "schema": "dosimetry.full_plan_validation.v1",
+      "clinical_validation": false,
+      "numeric_roundtrip_passed": true,
+      "kind": "expected",
+      "fraction_group_number": 1,
+      "beam_count": 4,
+      "fractions": 1,
+      "beams": {
+        "1": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 5649,
+            "CC": 0,
+            "NONE": 1
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 5651,
+          "final_mu": 2624.612,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 1.3010321708861738e-09,
+            "gantry_deg": 4.998241820430849e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "2": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 0,
+            "CC": 2848,
+            "NONE": 1
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 2850,
+          "final_mu": 1318.0,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.588152245967649e-10,
+            "gantry_deg": 4.997957603336545e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "3": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 0,
+            "CC": 2872,
+            "NONE": 1
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 2874,
+          "final_mu": 1329.395,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.646132533205673e-10,
+            "gantry_deg": 4.998810254619457e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "4": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 2996,
+            "CC": 0,
+            "NONE": 1
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 2998,
+          "final_mu": 1388.159,
+          "zero_mu_intervals": 1,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 6.939444574527442e-10,
+            "gantry_deg": 4.989146873413119e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 0.0,
+            "device_ASYMY_positions_mm": 0.0,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        }
+      },
+      "total_control_points": 14373,
+      "total_mu": 6660.166,
+      "mapped_total_mu": 6660.166,
+      "total_mu_residual": 0.0,
+      "missing_type2_attributes": [],
+      "representation": "full_resolution",
+      "beams_without_saved_map_hashes": [],
+      "source_snapshot_count": 14373,
+      "backend_acceptance_verified": false
+    },
+    "proxy_actual": {
+      "schema": "dosimetry.full_plan_validation.v1",
+      "clinical_validation": false,
+      "numeric_roundtrip_passed": true,
+      "kind": "actual",
+      "fraction_group_number": 1,
+      "beam_count": 4,
+      "fractions": 1,
+      "beams": {
+        "1": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 177,
+            "CC": 0,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 178,
+          "final_mu": 2624.606,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 4.547473508864641e-13,
+            "gantry_deg": 4.968399025528925e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 4.999023417440185e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "2": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 0,
+            "CC": 97,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 98,
+          "final_mu": 1317.994,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 2.2737367544323206e-13,
+            "gantry_deg": 4.981188794772606e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 4.998312874704425e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "3": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 0,
+            "CC": 97,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 98,
+          "final_mu": 1329.389,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 2.2737367544323206e-13,
+            "gantry_deg": 4.981188794772606e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 4.999733960175945e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "4": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 97,
+            "CC": 0,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 98,
+          "final_mu": 1388.153,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 0.0,
+            "gantry_deg": 4.851585799769964e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 5.000089231543825e-11
+          },
+          "source_mu_touching_hold": 0.0
+        }
+      },
+      "total_control_points": 472,
+      "total_mu": 6660.142,
+      "mapped_total_mu": 6660.142,
+      "total_mu_residual": 0.0,
+      "missing_type2_attributes": [],
+      "representation": "original_cp_proxy",
+      "beams_without_saved_map_hashes": [],
+      "source_snapshot_count": 14373,
+      "backend_acceptance_verified": false,
+      "proxy_vs_raw_irradiating_endpoint_residuals": {
+        "1": {
+          "gantry_deg": {
+            "rms": 0.002051385136986635,
+            "max_abs": 0.004100613590907187,
+            "mean_signed": -8.622932376752272e-07,
+            "compared_values": 5651
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 5651
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 5651
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.458196423366246e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 1.4082602442953675e-16,
+            "compared_values": 11302
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 7.613182411121894e-16,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -1.0373345549497127e-17,
+            "compared_values": 11302
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.010176809461949621,
+            "max_abs": 0.03055420214619442,
+            "mean_signed": -2.5096478748416957e-06,
+            "compared_values": 678120
+          }
+        },
+        "2": {
+          "gantry_deg": {
+            "rms": 0.0018586002364075094,
+            "max_abs": 0.003589319861248441,
+            "mean_signed": 1.8429316517933346e-05,
+            "compared_values": 2850
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2850
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2850
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.1332788325737945e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -1.0845125966864686e-16,
+            "compared_values": 5700
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 7.63133738844746e-16,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 5.547219603741133e-17,
+            "compared_values": 5700
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.009232962912808573,
+            "max_abs": 0.02951943212751651,
+            "mean_signed": -8.268832833691536e-05,
+            "compared_values": 342000
+          }
+        },
+        "3": {
+          "gantry_deg": {
+            "rms": 0.0018561269524334145,
+            "max_abs": 0.003641139794240189,
+            "mean_signed": 1.3917035373572233e-05,
+            "compared_values": 2874
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2874
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2874
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.6042263083764701e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -7.293323140195879e-17,
+            "compared_values": 5748
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 9.499981057679328e-16,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 7.355130963417878e-17,
+            "compared_values": 5748
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.009220360872666276,
+            "max_abs": 0.027488001672619333,
+            "mean_signed": -6.602321185526022e-05,
+            "compared_values": 344880
+          }
+        },
+        "4": {
+          "gantry_deg": {
+            "rms": 0.00193739944310527,
+            "max_abs": 0.0038949654613134044,
+            "mean_signed": -1.6819601175600914e-05,
+            "compared_values": 2998
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2998
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2998
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.351727840230522e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -3.6735865257777026e-17,
+            "compared_values": 5996
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 7.225289226152169e-16,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -3.6735865257777026e-17,
+            "compared_values": 5996
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.00963100269710532,
+            "max_abs": 0.03676155348973609,
+            "mean_signed": -8.766881924934741e-05,
+            "compared_values": 359760
+          }
+        }
+      }
+    },
+    "proxy_expected": {
+      "schema": "dosimetry.full_plan_validation.v1",
+      "clinical_validation": false,
+      "numeric_roundtrip_passed": true,
+      "kind": "expected",
+      "fraction_group_number": 1,
+      "beam_count": 4,
+      "fractions": 1,
+      "beams": {
+        "1": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 177,
+            "CC": 0,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 178,
+          "final_mu": 2624.612,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 0.0,
+            "gantry_deg": 9.00968188943807e-12,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 4.999378688808065e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "2": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 0,
+            "CC": 97,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 98,
+          "final_mu": 1318.0,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 0.0,
+            "gantry_deg": 4.990283741790336e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 4.9972470606007846e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "3": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 0,
+            "CC": 97,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 98,
+          "final_mu": 1329.395,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 0.0,
+            "gantry_deg": 4.999378688808065e-10,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 4.999023417440185e-11
+          },
+          "source_mu_touching_hold": 0.0
+        },
+        "4": {
+          "numeric_roundtrip_passed": true,
+          "clinical_validation": false,
+          "gantry_intervals": {
+            "CW": 97,
+            "CC": 0,
+            "NONE": 0
+          },
+          "gantry_reversals": 0,
+          "gantry_reversals_include_zero_mu_motion": true,
+          "negative_leaf_gaps": 0,
+          "minimum_leaf_gap_mm": 0.0,
+          "control_points": 98,
+          "final_mu": 1388.159,
+          "zero_mu_intervals": 0,
+          "maximum_absolute_residuals": {
+            "cumulative_mu": 2.2737367544323206e-13,
+            "gantry_deg": 9.549694368615746e-12,
+            "collimator_deg": 0.0,
+            "couch_rotation_deg": 0.0,
+            "device_ASYMX_positions_mm": 7.105427357601002e-15,
+            "device_ASYMY_positions_mm": 7.105427357601002e-15,
+            "device_MLCX_positions_mm": 4.999733960175945e-11
+          },
+          "source_mu_touching_hold": 0.0
+        }
+      },
+      "total_control_points": 472,
+      "total_mu": 6660.166,
+      "mapped_total_mu": 6660.166,
+      "total_mu_residual": 0.0,
+      "missing_type2_attributes": [],
+      "representation": "original_cp_proxy",
+      "beams_without_saved_map_hashes": [],
+      "source_snapshot_count": 14373,
+      "backend_acceptance_verified": false,
+      "proxy_vs_raw_irradiating_endpoint_residuals": {
+        "1": {
+          "gantry_deg": {
+            "rms": 2.232922438859332e-12,
+            "max_abs": 8.697043085703626e-12,
+            "mean_signed": 6.236581081879484e-16,
+            "compared_values": 5651
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 5651
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 5651
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.0672904969523072e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 6.286876090604319e-19,
+            "compared_values": 11302
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 8.12411939051001e-16,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -9.744657940436694e-18,
+            "compared_values": 11302
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.0003410558429238487,
+            "max_abs": 0.018870393375085115,
+            "mean_signed": 1.7343844813610878e-06,
+            "compared_values": 678120
+          }
+        },
+        "2": {
+          "gantry_deg": {
+            "rms": 2.586031373405093e-12,
+            "max_abs": 9.833911462919787e-12,
+            "mean_signed": 3.699509314876131e-13,
+            "compared_values": 2850
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2850
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2850
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.5204531042579646e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 1.8075209944774478e-16,
+            "compared_values": 5700
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 8.803529066329788e-16,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 3.615041988954896e-17,
+            "compared_values": 5700
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.0005709286361865015,
+            "max_abs": 0.023770241977913997,
+            "mean_signed": 7.931248245940259e-06,
+            "compared_values": 342000
+          }
+        },
+        "3": {
+          "gantry_deg": {
+            "rms": 2.617738901477281e-12,
+            "max_abs": 9.805489753489383e-12,
+            "mean_signed": 4.6776160614408824e-15,
+            "compared_values": 2874
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2874
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2874
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.2397977629935267e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -1.446303063394776e-16,
+            "compared_values": 5748
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 1.0436206567176062e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": -1.7306190502159714e-17,
+            "compared_values": 5748
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.0005648481023760447,
+            "max_abs": 0.0215621939574433,
+            "mean_signed": 2.410910595496589e-06,
+            "compared_values": 344880
+          }
+        },
+        "4": {
+          "gantry_deg": {
+            "rms": 2.4293407931053037e-12,
+            "max_abs": 9.379164112033322e-12,
+            "mean_signed": 1.5225238607481267e-14,
+            "compared_values": 2998
+          },
+          "collimator_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2998
+          },
+          "couch_rotation_deg": {
+            "rms": 0.0,
+            "max_abs": 0.0,
+            "mean_signed": 0.0,
+            "compared_values": 2998
+          },
+          "device_ASYMX_positions_mm": {
+            "rms": 1.2514568039075572e-15,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 0.0,
+            "compared_values": 5996
+          },
+          "device_ASYMY_positions_mm": {
+            "rms": 8.07811893338655e-16,
+            "max_abs": 7.105427357601002e-15,
+            "mean_signed": 0.0,
+            "compared_values": 5996
+          },
+          "device_MLCX_positions_mm": {
+            "rms": 0.0006947548263528668,
+            "max_abs": 0.030233087841722295,
+            "mean_signed": -4.964107696386094e-06,
+            "compared_values": 359760
+          }
+        }
+      }
+    }
+  }
+}

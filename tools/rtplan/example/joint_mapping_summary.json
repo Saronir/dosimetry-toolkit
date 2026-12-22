@@ -1,0 +1,1148 @@
+{
+  "schema": "dosimetry.joint_mapping_diagnostic.v1",
+  "coordinate_mapping_verified": false,
+  "beam_numbers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fraction_group_number": 1,
+  "log_version": 5.0,
+  "log_axis_scale_code": 3,
+  "rankings": {
+    "gantry_deg": [
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.002847642630431248,
+          "2": 0.00281510666085766,
+          "3": 0.002896093282654739,
+          "4": 0.0030094265177903834
+        },
+        "rms": 0.0028852343043329017,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.00018797613703,
+          "2": 89.99974834902206,
+          "3": 89.99940313903556,
+          "4": 90.00032401234202
+        },
+        "rms": 89.99996278480437,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 90
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 89.99981211357131,
+          "2": 90.00025173832768,
+          "3": 90.00059695019844,
+          "4": 89.99967608712127
+        },
+        "rms": 90.00003730767551,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 0
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 103.85828590808865,
+          "2": 103.859684084251,
+          "3": 103.85981323549424,
+          "4": 103.85975972400335
+        },
+        "rms": 103.85919611456531,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 90
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 103.92364676934984,
+          "2": 103.92456667574463,
+          "3": 103.92450391951036,
+          "4": 103.92461016328137
+        },
+        "rms": 103.92421376005662,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 103.92364854722202,
+          "2": 103.92456575142691,
+          "3": 103.9245632042218,
+          "4": 103.92463129545011
+        },
+        "rms": 103.92423088120812,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 103.94518448923682,
+          "2": 103.9466778917691,
+          "3": 103.94665394981908,
+          "4": 103.94650760451984
+        },
+        "rms": 103.94607124571642,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 0
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 179.99755065380666,
+          "2": 179.99760729143733,
+          "3": 179.99751236318895,
+          "4": 179.99743046376938
+        },
+        "rms": 179.99752958284586,
+        "units": "deg"
+      }
+    ],
+    "collimator_deg": [
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "rms": 0.0,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 90
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.0,
+          "2": 90.0,
+          "3": 90.0,
+          "4": 90.0
+        },
+        "rms": 90.0,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.0,
+          "2": 90.0,
+          "3": 90.0,
+          "4": 90.0
+        },
+        "rms": 90.0,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 0
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.0,
+          "2": 90.0,
+          "3": 90.0,
+          "4": 90.0
+        },
+        "rms": 90.0,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.0,
+          "2": 90.0,
+          "3": 90.0,
+          "4": 90.0
+        },
+        "rms": 90.0,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.0,
+          "2": 180.0,
+          "3": 0.0,
+          "4": 180.0
+        },
+        "rms": 115.78815376248184,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 90
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 180.0,
+          "2": 0.0,
+          "3": 180.0,
+          "4": 0.0
+        },
+        "rms": 137.81546882797977,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 0
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 180.0,
+          "2": 180.0,
+          "3": 180.0,
+          "4": 180.0
+        },
+        "rms": 180.0,
+        "units": "deg"
+      }
+    ],
+    "couch_rotation_deg": [
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.0442352294921875,
+          "2": 0.050628662109375,
+          "3": 0.0160064697265625,
+          "4": 0.03603363037109375
+        },
+        "rms": 0.03992737239183461,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 89.95576477050781,
+          "2": 89.94937133789062,
+          "3": 90.01600646972656,
+          "4": 89.9639663696289
+        },
+        "rms": 89.96860605495678,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 90
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.04423522949219,
+          "2": 90.05062866210938,
+          "3": 89.98399353027344,
+          "4": 90.0360336303711
+        },
+        "rms": 90.03140070507693,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.0442352294921875,
+          "2": 90.05062866210938,
+          "3": 90.01600646972656,
+          "4": 179.9639663696289
+        },
+        "rms": 100.27448183867673,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 90
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 89.95576477050781,
+          "2": 0.050628662109375,
+          "3": 179.98399353027344,
+          "4": 90.0360336303711
+        },
+        "rms": 106.9993236883966,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.04423522949219,
+          "2": 179.94937133789062,
+          "3": 0.0160064697265625,
+          "4": 89.9639663696289
+        },
+        "rms": 107.00295802470947,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": 1,
+          "offset_deg": 0
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 179.9557647705078,
+          "2": 89.94937133789062,
+          "3": 89.98399353027344,
+          "4": 0.03603363037109375
+        },
+        "rms": 125.03143174204237,
+        "units": "deg"
+      },
+      {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 0
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 179.9557647705078,
+          "2": 179.94937133789062,
+          "3": 179.98399353027344,
+          "4": 179.9639663696289
+        },
+        "rms": 179.96197971990338,
+        "units": "deg"
+      }
+    ],
+    "X": [
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 1.5078914929494507e-06,
+          "2": 9.536743163322351e-07,
+          "3": 1.5078914928068898e-06,
+          "4": 2.7804145312587076e-06
+        },
+        "rms": 1.7664958770721762e-06,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 17.00000143051148,
+          "2": 15.00000000000003,
+          "3": 12.999998569488534,
+          "4": 17.00000143051164
+        },
+        "rms": 15.840803492852567,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": 1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 93.33809444227471,
+          "2": 104.6518042899586,
+          "3": 101.8233751421637,
+          "4": 90.5096686662277
+        },
+        "rms": 97.00764252626419,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": -1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 106.04244381533017,
+          "2": 94.64142915517267,
+          "3": 93.08598035010195,
+          "4": 103.23274772635202
+        },
+        "rms": 100.57918464196577,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": 1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 106.04244574889535,
+          "2": 94.64142930632335,
+          "3": 93.08598229666916,
+          "4": 103.23274934301926
+        },
+        "rms": 100.57918616069269,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": -1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 117.37972702566604,
+          "2": 83.43860085436218,
+          "3": 83.43860085436219,
+          "4": 114.55130124961897
+        },
+        "rms": 104.02818062182216,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": 1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 149.00000047683716,
+          "2": 133.00000095367432,
+          "3": 130.99999952316284,
+          "4": 145.0000023841858
+        },
+        "rms": 141.35562958966563,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": 1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 149.96666359806392,
+          "2": 133.8431927804973,
+          "3": 131.64345725434046,
+          "4": 145.99315305880367
+        },
+        "rms": 142.2404480869978,
+        "units": "mm"
+      }
+    ],
+    "Y": [
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 2.697398304640124e-06,
+          "2": 1.5078914927834841e-06,
+          "3": 1.6215845185301648e-15,
+          "4": 6.743495761743046e-07
+        },
+        "rms": 1.8232827384163263e-06,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 26.499998092651435,
+          "2": 17.999998569488532,
+          "3": 12.5,
+          "4": 14.000000476837167
+        },
+        "rms": 20.156498617613686,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": 1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 81.31727983645301,
+          "2": 83.43860085436219,
+          "3": 106.06601717798213,
+          "4": 111.72287210182408
+        },
+        "rms": 94.12052097311829,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": 1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 101.79513475712059,
+          "2": 97.00515307670233,
+          "3": 97.62812094883319,
+          "4": 102.30347019212711
+        },
+        "rms": 100.07380767302307,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": -1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 101.7951369118905,
+          "2": 97.00515499378079,
+          "3": 97.62812094883319,
+          "4": 102.30347079805797
+        },
+        "rms": 100.07380901704072,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": -1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 118.79393654194166,
+          "2": 108.89444295402916,
+          "3": 88.38834764831844,
+          "4": 91.92388155425118
+        },
+        "rms": 105.69229756753872,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": true,
+          "first_sign": 1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 141.49999809265137,
+          "2": 135.99999952316284,
+          "3": 137.5,
+          "4": 144.00000047683716
+        },
+        "rms": 140.08301037896953,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "swap": false,
+          "first_sign": 1,
+          "second_sign": -1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 143.96006168076917,
+          "2": 137.1860044567298,
+          "3": 138.06701271484076,
+          "4": 144.67895545199565
+        },
+        "rms": 141.5257369998699,
+        "units": "mm"
+      }
+    ],
+    "MLCX": [
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": -1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 0.026583404496852522,
+          "2": 0.028656734291549687,
+          "3": 0.02989276135667818,
+          "4": 0.02890939386519646
+        },
+        "rms": 0.028209000320695628,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": 1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 5.784396484594274,
+          "2": 5.258379287910299,
+          "3": 6.349774815420157,
+          "4": 6.621735361913516
+        },
+        "rms": 5.985491373464029,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": -1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 47.998165670628204,
+          "2": 40.73264281667129,
+          "3": 46.249672174025875,
+          "4": 59.208943978456325
+        },
+        "rms": 48.836581635601384,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": 1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 48.078474171712735,
+          "2": 40.82338518550632,
+          "3": 46.38384910528263,
+          "4": 59.287429101155716
+        },
+        "rms": 48.92816457687211,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": 1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 62.165056326820306,
+          "2": 58.46723924819463,
+          "3": 54.25307996899274,
+          "4": 57.52241871814146
+        },
+        "rms": 58.87839512107242,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": 1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 61.980427560203495,
+          "2": 58.21007717236762,
+          "3": 54.70905883135076,
+          "4": 58.7858569271085
+        },
+        "rms": 59.09692053056453,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": 1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 62.87815917485259,
+          "2": 57.8335103804906,
+          "3": 53.87188220170949,
+          "4": 58.59893584819826
+        },
+        "rms": 59.18255547324202,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": 1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 62.87812700751965,
+          "2": 57.833576982031204,
+          "3": 53.871901990787805,
+          "4": 58.59898383425001
+        },
+        "rms": 59.18256953261489,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": -1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 62.878257410796145,
+          "2": 57.83354803350779,
+          "3": 53.87171208082384,
+          "4": 58.599031978826105
+        },
+        "rms": 59.182590328667004,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": -1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 62.87822524351347,
+          "2": 57.83361463500502,
+          "3": 53.87173186996465,
+          "4": 58.59907996479913
+        },
+        "rms": 59.18260438803161,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": -1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 63.7633179065086,
+          "2": 57.45458049857807,
+          "3": 53.0213359734742,
+          "4": 58.41156118961132
+        },
+        "rms": 59.26811552848434,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": -1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 63.58333022794081,
+          "2": 57.192865283835445,
+          "3": 53.48781637440723,
+          "4": 59.656171517094414
+        },
+        "rms": 59.48520927474747,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": -1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 74.80504282675109,
+          "2": 70.87237209714633,
+          "3": 60.43907451973929,
+          "4": 57.90240241853193
+        },
+        "rms": 67.9057453065066,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": true,
+          "bank1_sign": 1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 74.85659759331199,
+          "2": 70.92456354359932,
+          "3": 60.54181208404126,
+          "4": 57.98265609833856
+        },
+        "rms": 67.9716398849025,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": -1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 88.73485712109489,
+          "2": 81.61979754903253,
+          "3": 75.92116665606295,
+          "4": 82.60653773194323
+        },
+        "rms": 83.48250971018906,
+        "units": "mm"
+      },
+      {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": 1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 88.9231882262142,
+          "2": 81.78900343855624,
+          "3": 76.18623427527473,
+          "4": 82.87150668057824
+        },
+        "rms": 83.69680244039152,
+        "units": "mm"
+      }
+    ]
+  },
+  "best_candidates": {
+    "gantry_deg": {
+      "best": {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.002847642630431248,
+          "2": 0.00281510666085766,
+          "3": 0.002896093282654739,
+          "4": 0.0030094265177903834
+        },
+        "rms": 0.0028852343043329017,
+        "units": "deg"
+      },
+      "runner_up": {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.00018797613703,
+          "2": 89.99974834902206,
+          "3": 89.99940313903556,
+          "4": 90.00032401234202
+        },
+        "rms": 89.99996278480437,
+        "units": "deg"
+      },
+      "rms_gap": 89.99707755050004,
+      "distinct_winner": true
+    },
+    "collimator_deg": {
+      "best": {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "rms": 0.0,
+        "units": "deg"
+      },
+      "runner_up": {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 90
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 90.0,
+          "2": 90.0,
+          "3": 90.0,
+          "4": 90.0
+        },
+        "rms": 90.0,
+        "units": "deg"
+      },
+      "rms_gap": 90.0,
+      "distinct_winner": true
+    },
+    "couch_rotation_deg": {
+      "best": {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 180
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 0.0442352294921875,
+          "2": 0.050628662109375,
+          "3": 0.0160064697265625,
+          "4": 0.03603363037109375
+        },
+        "rms": 0.03992737239183461,
+        "units": "deg"
+      },
+      "runner_up": {
+        "mapping": {
+          "sign": -1,
+          "offset_deg": 270
+        },
+        "compared_values": 464,
+        "beam_rms": {
+          "1": 89.95576477050781,
+          "2": 89.94937133789062,
+          "3": 90.01600646972656,
+          "4": 89.9639663696289
+        },
+        "rms": 89.96860605495678,
+        "units": "deg"
+      },
+      "rms_gap": 89.92867868256495,
+      "distinct_winner": true
+    },
+    "X": {
+      "best": {
+        "mapping": {
+          "swap": false,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 1.5078914929494507e-06,
+          "2": 9.536743163322351e-07,
+          "3": 1.5078914928068898e-06,
+          "4": 2.7804145312587076e-06
+        },
+        "rms": 1.7664958770721762e-06,
+        "units": "mm"
+      },
+      "runner_up": {
+        "mapping": {
+          "swap": true,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 17.00000143051148,
+          "2": 15.00000000000003,
+          "3": 12.999998569488534,
+          "4": 17.00000143051164
+        },
+        "rms": 15.840803492852567,
+        "units": "mm"
+      },
+      "rms_gap": 15.84080172635669,
+      "distinct_winner": true
+    },
+    "Y": {
+      "best": {
+        "mapping": {
+          "swap": false,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 2.697398304640124e-06,
+          "2": 1.5078914927834841e-06,
+          "3": 1.6215845185301648e-15,
+          "4": 6.743495761743046e-07
+        },
+        "rms": 1.8232827384163263e-06,
+        "units": "mm"
+      },
+      "runner_up": {
+        "mapping": {
+          "swap": true,
+          "first_sign": -1,
+          "second_sign": 1
+        },
+        "compared_values": 928,
+        "beam_rms": {
+          "1": 26.499998092651435,
+          "2": 17.999998569488532,
+          "3": 12.5,
+          "4": 14.000000476837167
+        },
+        "rms": 20.156498617613686,
+        "units": "mm"
+      },
+      "rms_gap": 20.15649679433095,
+      "distinct_winner": true
+    },
+    "MLCX": {
+      "best": {
+        "mapping": {
+          "dicom_bank1_log_bank": 2,
+          "dicom_bank2_log_bank": 1,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": -1,
+          "bank2_sign": 1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 0.026583404496852522,
+          "2": 0.028656734291549687,
+          "3": 0.02989276135667818,
+          "4": 0.02890939386519646
+        },
+        "rms": 0.028209000320695628,
+        "units": "mm"
+      },
+      "runner_up": {
+        "mapping": {
+          "dicom_bank1_log_bank": 1,
+          "dicom_bank2_log_bank": 2,
+          "reverse_pairs_in_both_banks": false,
+          "bank1_sign": 1,
+          "bank2_sign": -1
+        },
+        "compared_values": 55680,
+        "beam_rms": {
+          "1": 5.784396484594274,
+          "2": 5.258379287910299,
+          "3": 6.349774815420157,
+          "4": 6.621735361913516
+        },
+        "rms": 5.985491373464029,
+        "units": "mm"
+      },
+      "rms_gap": 5.957282373143333,
+      "distinct_winner": true
+    }
+  },
+  "policy": "Pooled RMS = sqrt(sum(n*rms^2)/sum(n)); same candidate evaluated on every beam. Joint fit is not physical verification."
+}

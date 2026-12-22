@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- Illustrative geometry ONLY. Not a TrueBeam model. Physical distances in mm from source. -->
+<machine sad="1000" jaw_distance="360" mlc_distance="510" jaw_thickness="65" leaf_thickness="60" leaf_travel="200" jaw_travel="220">
+  <!-- Widths projected at isocentre; bank A travels in +x, bank B in -x. -->
+  <leaves count="40" width="10"/>
+</machine>

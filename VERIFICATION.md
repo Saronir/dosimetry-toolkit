@@ -1,0 +1,56 @@
+# Verification of toolkit v0.5.0
+
+See the [synthetic linac verification](simulations/synthetic_head/VERIFICATION.md) for the current Monte Carlo results, engine version, geometry checks and limitations. The earlier RT Plan checks follow below.
+
+## RT Plan and viewer verification for v0.4.0
+
+The toolkit combines the uploaded source tree, RT Plan toolkit v0.3.2 and linac viewer v0.1 with a shared trajectory mapping and independent playback and readback entry points.
+
+## Test scope
+
+The A5 summaries supplied the four beam sizes. The source A5 plan, its raw logs, mapped arrays and an exported A5 RP were unavailable. All measurements below are from **synthetic** data. The fixture uses bidirectional arcs, a wrap through zero, a zero-MU interval, changing jaws and tips, static-axis encoder deviations and a small negative recorded gap. These are software tests. They cannot establish physical delivery, TPS compatibility, patient registration or dose equivalence.
+
+| Test environment | Result |
+|---|---|
+| Python 3.12, pydicom 2.4.5, pylinac 3.51.0 | 115 passed, including a synthetic VOSTL input test |
+| Python 3.12, pydicom 3.0.2 | 114 passed, one binary decoder test skipped due to the pylinac version constraint |
+| C++20 and Qt 5 | Numerical core and offscreen viewer smoke tests passed |
+| Qt 5 and VTK 9 | Optional 3D source compiled and linked manually. An OpenGL context was unavailable for a rendering test |
+| Mapped animation | Encoded a short 1280 × 720 H.264 clip and checked it with ffprobe |
+| DICOM file checks | dciodvfy identified all eight files as RTPlan and returned exit status 0 with no diagnostic messages |
+
+## Four-beam readback
+
+The size-matched fixture generates synthetic trajectories as arrays. A separate short binary fixture exercises the VOSTL parser. Each pydicom version wrote four plans. The saved files were reopened and compared with the full arrays or a recomputed proxy at the original control points. Both versions returned identical [numeric reports](tools/rtplan/example/synthetic_v04_checks.json).
+
+| Stream | Representation | Total control points | Total MU | Total MU difference on readback |
+|---|---|---:|---:|---:|
+| Expected | Full | 14,373 | 6,660.166 | 0 |
+| Recorded | Full | 14,373 | 6,660.142 | 0 |
+| Expected | Proxy | 472 | 6,660.166 | 0 |
+| Recorded | Proxy | 472 | 6,660.142 | 0 |
+
+The largest per-control-point cumulative MU difference on readback was 1.31 × 10⁻⁹ MU or less. Maximum absolute leaf and angle readback differences were below 10⁻⁹ mm and 10⁻⁹° respectively. Those values measure serialization precision against each requested representation.
+
+Reducing the trajectory to 472 points also changes geometry between points. Reinterpolating the **recorded proxy** at the raw irradiating endpoints gave maximum differences of 0.036762 mm for MLC tips and 0.004101° for gantry. On the expected stream they were 0.030233 mm and under 0.000001°. These fixture-specific values are independent of the readback errors. See the report for beam-wise detail, reversals, negative gaps and hold information.
+
+## Reproduce
+
+Use the [root instructions](README.md#reproduce-the-checks) in a clean environment. Set `OUT` to the new synthetic output directory. Run from the toolkit root. The example below checks the recorded files. Repeat with `kind=expected` for the other stream. The last command needs a separate installation of dicom3tools.
+
+```bash
+OUT=../trajectory_results/test_v04
+kind=actual
+python tools/rtplan/check_reconstruction.py --source-plan "$OUT/source.dcm" \
+    --mapped-dir "$OUT/full" --kind "$kind" \
+    --rp "$OUT/full/RP_RESEARCH_FULL_$kind.dcm"
+python tools/rtplan/check_reconstruction.py --source-plan "$OUT/source.dcm" \
+    --mapped-dir "$OUT/full" --kind "$kind" --proxy \
+    --rp "$OUT/proxy_$kind/RP_RESEARCH_TPS_PROXY_$kind.dcm"
+for file in "$OUT"/*/RP_RESEARCH*.dcm
+do
+    dciodvfy "$file"
+done
+```
+
+The independent file checker examines the serialized DICOM object. Numeric RP validation shares the toolkit's mapping and proxy code. A common coordinate or interpolation error can survive both checks. The display and DICOM writer preserve different static-axis choices as described in the [coordinate contract](tools/linac-viewer/docs/FORMAT.md). No exported files were imported into a TPS.

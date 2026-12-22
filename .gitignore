@@ -45,3 +45,14 @@ trajectory_logs/
 *.tmp
 *.bak
 *.zip
+
+# Local phantom delivery and exported playback
+*.bin
+*.npz
+*.DCM
+*.mp4
+trajectory_results/
+rtplans/
+session.json
+beam_[0-9][0-9][0-9][0-9]/
+!tools/linac-viewer/examples/demo.3ddose

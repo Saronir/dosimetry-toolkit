@@ -1,4 +1,103 @@
-# Dosimetry toolkit — v0.1
+# Dosimetry toolkit v0.5.0
+
+## Synthetic linac and Monte Carlo tests
+
+Run a complete beam and water test without a clinical plan, log file, vendor phase space, TPS or machine measurements. The [synthetic head guide](simulations/synthetic_head/README.md) covers the beam definition, editable inputs, optional source export, geometry checks, dose analysis and limitations.
+
+![Synthetic head and its five field shapes](simulations/synthetic_head/head.png)
+
+Run from this directory with Python 3.10 or newer.
+
+```bash
+conda activate dosimetry
+python -m pip install -e .
+python -m dosimetry head --out results/head_preview
+```
+
+The preview exports native egs_app decks, XML and CSV for the viewer, a source diagram and geometric checks. The [supplied model](simulations/synthetic_head/model.json) and five ready-made decks also work as starting points. Add `--save-rays` for an NPZ of incident photons.
+
+With EGSnrc configured and `egs_app` built, run real transport as follows.
+
+```bash
+command -v egs_app
+python -m dosimetry head --run --workers 5 --histories 100000 --out results/head_smoke
+```
+
+Each worker runs a separate static field. Use a fresh output directory for each run. Inspect `water.png`, `water.json`, the per-field engine logs and the native `.3ddose` files. The [test record](simulations/synthetic_head/VERIFICATION.md) describes the two 15-million-history runs used for the example below. No field is commissioned or calibrated to monitor units.
+
+![EGSnrc water-dose example](simulations/synthetic_head/water.png)
+
+
+## Review a trajectory log against its RT Plan
+
+Use a local, authorized phantom dataset. The viewer, RP reconstruction and proxy are experimental research tools. The mapping came from the four-beam HD120 comparison. Independent machine measurements, TPS import, dose equivalence and clinical use remain unverified.
+
+Run from the extracted repository root. The default build needs C++20, Qt Widgets, CMake and libxml2. Python 3.10 or later is required. The `logs` extra installs the binary decoder and its compatible pydicom 2.x. For only parsed NPZ files or existing mapped outputs, install `.[rtplan]` instead, which also accepts pydicom 3.x.
+
+```bash
+conda activate dosimetry
+sudo apt install build-essential cmake libxml2-dev qtbase5-dev
+python -m pip install -e '.[logs,test]'
+python tools/linac-viewer/review.py --demo
+```
+
+The launcher builds the viewer and stores its playback session in a temporary directory until the window closes. The demo creates a synthetic source RP and matching log arrays there. A review of existing files only reads the input data. The viewer never exports an RP.
+
+![Synthetic four-beam example with collimator rotation and planned outline](tools/linac-viewer/docs/preview.png)
+
+### Open an existing full reconstruction
+
+The original source RP and the full reconstruction directory are sufficient. That directory can be a numeric preview or an expected-only export because both mapped streams are retained. Use the full directory even when reviewing a proxy. A summary JSON alone has no leaf trajectories.
+
+```bash
+PLAN="../rtplans/RP.FV SRS Constancy.A5.dcm"
+FULL="../trajectory_results/full_reconstruction_expected"
+python tools/linac-viewer/review.py --plan "$PLAN" --mapped-dir "$FULL" \
+    --accept-experimental-mapping
+```
+
+For the original parsed logs, replace `--mapped-dir "$FULL"` with `--manifest tools/rtplan/manifests/srs_constancy.json`. The manifest matches beams 1–4 to couch folders 0, 45, 315 and 270 respectively. Each trajectory entry can name a parser NPZ with its sibling summary or a single-beam VOSTL binary. For one beam use its explicit number and fraction group.
+
+```bash
+python tools/linac-viewer/review.py --plan "$PLAN" \
+    --trajectory ../trajectory_results/srs_constancy/couch_0/trajectory.npz \
+    --beam-number 1 --fraction-group 1 --accept-experimental-mapping
+```
+
+- **Recorded** and **Expected** use the same log clock. The blue outline shows the other stream or the original plan interpolated at normalized expected MU. Ambiguous plan grids disable the plan overlay.
+- **RP angles** holds the planned collimator and couch fixed. The default uses mapped encoder values. **Rotate field** applies collimator rotation to the beam’s-eye view. The cumulative map stays in the collimator frame.
+- Hover over a leaf pair for signed positions and gap. A negative gap remains in the data and contributes no opening at that instant. The open area includes jaw clipping. Frame numbers start at zero. The MU indicator refers to the following interval, separate from the hold code.
+- The [viewer guide](tools/linac-viewer/README.md) covers retained sessions, MP4 and optional VTK. The [coordinate contract](tools/linac-viewer/docs/FORMAT.md) describes axis and timing assumptions.
+
+### Check a saved research RP
+
+The checker reads the saved DICOM and its original source, verifies the full-resolution arrays, and compares all reconstructed beams. It recomputes the proxy from the full maps when `--proxy` is set. Neither command writes DICOM. Use `--kind actual` with the corresponding actual file to check the recorded stream.
+
+```bash
+python tools/rtplan/check_reconstruction.py --source-plan "$PLAN" --mapped-dir "$FULL" \
+    --kind expected --rp "$FULL/RP_RESEARCH_FULL_expected.dcm"
+
+python tools/rtplan/check_reconstruction.py --source-plan "$PLAN" --mapped-dir "$FULL" \
+    --kind expected --proxy \
+    --rp ../trajectory_results/tps_proxy_expected/RP_RESEARCH_TPS_PROXY_expected.dcm
+```
+
+A numeric pass establishes agreement with the requested representation. The JSON also reports rotation reversals, negative gaps and hold-adjacent MU. An older file missing a checked Type 2 field still gets a numeric report, with exit status 2 and a list of missing attributes. Old maps without recorded hashes are flagged. Review the [RP workflow](tools/rtplan/README.md) and [proxy limitations](tools/rtplan/README_TPS_PROXY.md) for optional offline writing and hold handling.
+
+### Reproduce the checks
+
+```bash
+python -m pytest -q
+cmake -S tools/linac-viewer -B tools/linac-viewer/build -DCMAKE_BUILD_TYPE=Release
+cmake --build tools/linac-viewer/build --parallel 2
+ctest --test-dir tools/linac-viewer/build --output-on-failure
+python tools/rtplan/tests/roundtrip_phantom.py --out ../trajectory_results/test_v04 \
+    --size-matched --write-synthetic
+```
+
+Use a new output path. The last command writes and rereads only synthetic cases. See [verification results](VERIFICATION.md) for tested versions and remaining limits. Keep source, DICOM, playback sessions, plots and derived data under local data controls. The writer preserves patient and study associations, including the original RTSTRUCT reference. It does not anonymize the source or create a CT, structure set or dose.
+
+## Photon source analysis and water benchmarks
 
 Research-only source characterization and analytical, uncollided photon transport. Not a clinical dose calculation system, and not an IAEA repair/conversion utility.
 
@@ -170,4 +269,4 @@ The CSV uses `E_low_MeV`, `E_high_MeV` and `central_counts` (or `all_counts`, `o
 
 ### v0.3 verification and source references
 
-`python -m unittest discover -s tests -v` includes regression tests, spectrum formatting, PCUT rejection, detector overlap and uncertainty bound, and mocked serial/parallel runner success and missing-output failure. Mocked jobs do not transport particles. Native EGSnrc execution remains untested here. References: https://github.com/nrc-cnrc/EGSnrc/blob/master/HEN_HOUSE/user_codes/dosxyznrc/srcxyznrc.mortran (current source spectrum input); https://github.com/nrc-cnrc/EGSnrc/blob/master/HEN_HOUSE/doc/src/pirs794-dosxyznrc/inputs/dosxyznrc.inp (deck records); https://github.com/nrc-cnrc/EGSnrc/discussions/1079 (parallel command example).
+`python -m unittest discover -s tests -v` includes regression tests, spectrum formatting, PCUT rejection, detector overlap and uncertainty bound, and mocked serial/parallel runner success and missing-output failure. Mocked jobs do not transport particles. Those older tests use a mocked DOSXYZnrc runner. The synthetic linac tests above run the separate egs_app executable. References: https://github.com/nrc-cnrc/EGSnrc/blob/master/HEN_HOUSE/user_codes/dosxyznrc/srcxyznrc.mortran (current source spectrum input); https://github.com/nrc-cnrc/EGSnrc/blob/master/HEN_HOUSE/doc/src/pirs794-dosxyznrc/inputs/dosxyznrc.inp (deck records); https://github.com/nrc-cnrc/EGSnrc/discussions/1079 (parallel command example).

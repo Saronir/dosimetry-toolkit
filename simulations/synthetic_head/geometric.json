@@ -1,0 +1,71 @@
+{
+  "histories": 100000,
+  "generator": "NumPy default_rng",
+  "seed": 1802,
+  "mean_energy_MeV": 1.719735191278093,
+  "analytic_mean_energy_MeV": 1.7155000000000002,
+  "fields": {
+    "open": {
+      "area_mm2": 10000.0,
+      "centroid_mm": [
+        0.0,
+        0.0
+      ],
+      "expected_point_fraction": 0.390625,
+      "sample_point_fraction": 0.38975,
+      "point_standard_error": 0.0015428451295415233,
+      "point_inside_6se": true,
+      "spot_geometric_fraction": 0.3888,
+      "spot_weighted_fraction": 0.3903092443252801
+    },
+    "offset": {
+      "area_mm2": 3600.0,
+      "centroid_mm": [
+        20.0,
+        -10.0
+      ],
+      "expected_point_fraction": 0.140625,
+      "sample_point_fraction": 0.14047,
+      "point_standard_error": 0.0010993161937086163,
+      "point_inside_6se": true,
+      "spot_geometric_fraction": 0.13958,
+      "spot_weighted_fraction": 0.1402405081029187
+    },
+    "stair": {
+      "area_mm2": 3225.0,
+      "centroid_mm": [
+        18.04263565891473,
+        -10.794573643410853
+      ],
+      "expected_point_fraction": 0.1259765625,
+      "sample_point_fraction": 0.12596,
+      "point_standard_error": 0.0010493162926433744,
+      "point_inside_6se": true,
+      "spot_geometric_fraction": 0.1256,
+      "spot_weighted_fraction": 0.12619343755546567
+    },
+    "rotated": {
+      "area_mm2": 3225.0,
+      "centroid_mm": [
+        10.794573643410853,
+        18.04263565891473
+      ],
+      "expected_point_fraction": 0.1259765625,
+      "sample_point_fraction": 0.12685,
+      "point_standard_error": 0.0010493162926433744,
+      "point_inside_6se": true,
+      "spot_geometric_fraction": 0.12623,
+      "spot_weighted_fraction": 0.12682555115230296
+    },
+    "closed": {
+      "area_mm2": 0.0,
+      "centroid_mm": null,
+      "expected_point_fraction": 0.0,
+      "sample_point_fraction": 0.0,
+      "point_standard_error": 0.0,
+      "point_inside_6se": true,
+      "spot_geometric_fraction": 0.0,
+      "spot_weighted_fraction": 0.0
+    }
+  }
+}

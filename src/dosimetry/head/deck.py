@@ -1,0 +1,224 @@
+"""Generate stand-alone egs_app input. EGSnrc coordinates are in cm, water starts at z=0."""
+
+from __future__ import annotations
+
+import math
+import re
+from textwrap import indent
+
+from .model import grid_mm, validate
+
+AIR = "AIR700ICRU"
+WATER = "H2O700ICRU"
+W = "W700ICRU"
+
+
+def nums(values, scale=1.0):
+    return " ".join(f"{float(v) * scale:.14g}" for v in values)
+
+
+def block(tag, *rows):
+    return f":start {tag}:\n" + indent("\n".join(rows), "    ") + f"\n:stop {tag}:"
+
+
+def geo(name, lib, *rows):
+    return block("geometry", f"name = {name}", f"library = egs_{lib}", *rows)
+
+
+def material(media, *regions):
+    return block("media input", "media = " + media, *(f"set medium = {row}" for row in regions))
+
+
+def xyz(name, x, y, z, medium):
+    return geo(
+        name,
+        "ndgeometry",
+        "type = EGS_XYZGeometry",
+        *(f"{axis}-planes = {nums(edges, 0.1)}" for axis, edges in zip("xyz", [x, y, z])),
+        material(medium),
+    )
+
+
+def planes(name, axis, positions, sad, ssd):
+    # In the downstream half-space local IPlanes coordinates are
+    # (distance from focus, -axis.y*x + axis.x*y). Wedges turn about the source.
+    angles = [math.degrees(math.atan2(p, sad)) for p in positions]
+    return geo(name, "iplanes", "axis = " + nums([0, 0, -ssd / 10, *axis, 0]), "angles = " + nums(angles))
+
+
+def geometry(m, name):
+    f, p = m["fields"][name], m["primary"]
+    sad, ssd = m["sad_mm"], m["water"]["ssd_mm"]
+    angle = math.radians(f["collimator_deg"])
+    c, s = math.cos(angle), math.sin(angle)
+    ax, ay = (s, -c), (c, s)
+    x, y, z = grid_mm(m)
+    h = m["block_half_width_mm"]
+    world = (
+        max(
+            h,
+            p["outer_radius_mm"],
+            x[-1],
+            m["source"]["target_half_width_mm"] * ssd / sad
+            + m["source"]["radius_mm"] * abs(1 - ssd / sad),
+        )
+        + 20
+    )
+    g = [
+        xyz("air_world", [-world, world], [-world, world], [-ssd - 20, z[-1] + 20], AIR),
+        xyz("water", x, y, z, WATER),
+    ]
+    front, back = p["z_mm"]
+    cone = p["projected_radius_mm"] / sad
+    outer = p["outer_radius_mm"]
+    layer = block(
+        "layer",
+        f"thickness = {(back - front) / 10:.12g}",
+        "top radii = " + nums([front * cone, outer], 0.1),
+        "bottom radii = " + nums([back * cone, outer], 0.1),
+        f"media = {AIR} {W}",
+    )
+    g.append(
+        geo(
+            "primary",
+            "cones",
+            "type = EGS_ConeStack",
+            f"axis = 0 0 {(front - ssd) / 10:.12g} 0 0 1",
+            layer,
+        )
+    )
+
+    def slab(component, dimensions, openings):
+        limits = [d - ssd for d in m[component + "_z_mm"]]
+        g.append(xyz(component + "_body", [-h, h], [-h, h], limits, W))
+        g.append(
+            geo(
+                component,
+                "ndgeometry",
+                f"dimensions = {component}_body {dimensions}",
+                "hownear method = 1",
+                material(f"{W} {AIR}", *openings),
+            )
+        )
+
+    for jaw, axis, limits in [("y_jaw", ay, f["jaws_mm"][2:]), ("x_jaw", ax, f["jaws_mm"][:2])]:
+        g.append(planes(jaw + "_opening", axis, limits, sad, ssd))
+        slab(jaw, jaw + "_opening", ["0 1"])
+
+    # Partition the whole MLC by unique focused tip planes. A region
+    # is air only between the two tips of its own row, tungsten elsewhere.
+    cuts = sorted({t for pair in f["tips_mm"] if pair[0] < pair[1] for t in pair})
+    if cuts:
+        g.append(planes("tips", ax, cuts, sad, ssd))
+        g.append(planes("rows", ay, m["leaf_edges_mm"], sad, ssd))
+        openings = []
+        for i, (left, right) in enumerate(f["tips_mm"]):
+            if left < right:
+                # Each IPlanes has 2N sectors, with the forward intervals first.
+                start = i * 2 * len(cuts)
+                first, last = start + cuts.index(left), start + cuts.index(right) - 1
+                openings.append(f"{first} {last} 1")
+        slab("mlc", "tips rows", openings)
+    else:
+        g.append(xyz("mlc", [-h, h], [-h, h], [v - ssd for v in m["mlc_z_mm"]], W))
+    g.append(
+        geo(
+            "linac",
+            "genvelope",
+            "base geometry = air_world",
+            "inscribed geometries = water primary y_jaw x_jaw mlc",
+        )
+    )
+    return block("geometry definition", *g, "simulation geometry = linac")
+
+
+def source(m):
+    s = m["source"]
+    sad, ssd = m["sad_mm"] / 10, m["water"]["ssd_mm"] / 10
+    width = s["target_half_width_mm"] / 10
+    radius = s["radius_mm"] / 10
+
+    def move(z):
+        return block("transformation", f"translation = 0 0 {z:.14g}")
+
+    if radius:
+        spot = block("source shape", "library = egs_circle", f"radius = {radius:.14g}", move(-ssd))
+    else:
+        spot = block("source shape", "type = point", f"position = 0 0 {-ssd:.14g}")
+    target = block(
+        "target shape",
+        "library = egs_rectangle",
+        "rectangle = " + nums([-width, -width, width, width]),
+        move(sad - ssd),
+    )
+    spectrum = block(
+        "spectrum",
+        "type = tabulated spectrum",
+        "spectrum mode = 0",
+        "energies = " + nums(s["energy_edges_MeV"]),
+        "probabilities = " + nums(s["bin_probabilities"]),
+    )
+    beam = block(
+        "source",
+        "name = photons",
+        "library = egs_collimated_source",
+        "charge = 0",
+        f"distance = {sad:.14g}",
+        spot,
+        target,
+        spectrum,
+    )
+    return block("source definition", beam, "simulation source = photons")
+
+
+def render(m, name, histories, seeds, scorer=None):
+    validate(m)
+    if name not in m["fields"]:
+        raise ValueError("Unknown test field")
+    if type(histories) is not int or not 10 <= histories <= 2_000_000_000 or histories % 10:
+        raise ValueError("Histories must be a multiple of 10 between 10 and 2 billion")
+    if (
+        len(seeds) != 2
+        or any(type(i) is not int for i in seeds)
+        or not 1 <= seeds[0] <= 31327
+        or not 1 <= seeds[1] <= 30080
+    ):
+        raise ValueError("Invalid RANMAR seeds")
+    scorer = scorer or ("synthetic_" + name)
+    if not re.fullmatch(r"[a-z][a-z0-9_]{0,40}", scorer):
+        raise ValueError("Invalid scorer name")
+    detector = block(
+        "ausgab object",
+        f"name = {scorer}",
+        "library = egs_dose_scoring",
+        "region dose = no",
+        "medium dose = no",
+        block("output dose file", "geometry name = water", "file type = 3ddose"),
+    )
+    return (
+        "\n\n".join(
+            [
+                f"# SYNTHETIC {name} | software tests only | egs_app -p 700icru | cm, MeV",
+                block("run control", f"ncase = {histories}", "nbatch = 10"),
+                block("rng definition", "type = ranmar", f"initial seeds = {seeds[0]} {seeds[1]}"),
+                geometry(m, name),
+                source(m),
+                block("ausgab object definition", detector),
+                block(
+                    "MC transport parameter",
+                    "Global ECUT = 0.700",
+                    "Global PCUT = 0.010",
+                    "Rayleigh scattering = Off",
+                    "Electron-step algorithm = EGSnrc",
+                    "Boundary crossing algorithm = EXACT",
+                ),
+                block(
+                    "view control",
+                    f"set color = {AIR} 175 215 235 10",
+                    f"set color = {W} 190 145 65 255",
+                    f"set color = {WATER} 20 155 205 75",
+                ),
+            ]
+        )
+        + "\n"
+    )

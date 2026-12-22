@@ -3,10 +3,21 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "dosimetry-toolkit"
-version = "0.3.0"
+version = "0.5.0"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.23", "matplotlib>=3.6"]
 [project.scripts]
 dosimetry = "dosimetry.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.optional-dependencies]
+rtplan = ["pydicom>=2.4,<4", "numpy>=1.24", "matplotlib>=3.7"]
+logs = ["pylinac==3.51.0", "pydicom>=2.4,<3", "numpy>=1.24", "matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tools/rtplan", "tools/trajectory", "tools/delivery", "tools/fluence"]
+
+[tool.setuptools.package-data]
+"dosimetry.head" = ["probe.cpp"]

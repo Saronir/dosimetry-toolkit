@@ -1,0 +1,238 @@
+# SYNTHETIC offset | software tests only | egs_app -p 700icru | cm, MeV
+
+:start run control:
+    ncase = 3000000
+    nbatch = 10
+:stop run control:
+
+:start rng definition:
+    type = ranmar
+    initial seeds = 1802 9374
+:stop rng definition:
+
+:start geometry definition:
+    :start geometry:
+        name = air_world
+        library = egs_ndgeometry
+        type = EGS_XYZGeometry
+        x-planes = -14.25 14.25
+        y-planes = -14.25 14.25
+        z-planes = -102 22
+        :start media input:
+            media = AIR700ICRU
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = water
+        library = egs_ndgeometry
+        type = EGS_XYZGeometry
+        x-planes = -12.25 -11.75 -11.25 -10.75 -10.25 -9.75 -9.25 -8.75 -8.25 -7.75 -7.25 -6.75 -6.25 -5.75 -5.25 -4.75 -4.25 -3.75 -3.25 -2.75 -2.25 -1.75 -1.25 -0.75 -0.25 0.25 0.75 1.25 1.75 2.25 2.75 3.25 3.75 4.25 4.75 5.25 5.75 6.25 6.75 7.25 7.75 8.25 8.75 9.25 9.75 10.25 10.75 11.25 11.75 12.25
+        y-planes = -12.25 -11.75 -11.25 -10.75 -10.25 -9.75 -9.25 -8.75 -8.25 -7.75 -7.25 -6.75 -6.25 -5.75 -5.25 -4.75 -4.25 -3.75 -3.25 -2.75 -2.25 -1.75 -1.25 -0.75 -0.25 0.25 0.75 1.25 1.75 2.25 2.75 3.25 3.75 4.25 4.75 5.25 5.75 6.25 6.75 7.25 7.75 8.25 8.75 9.25 9.75 10.25 10.75 11.25 11.75 12.25
+        z-planes = 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 10.5 11 11.5 12 12.5 13 13.5 14 14.5 15 15.5 16 16.5 17 17.5 18 18.5 19 19.5 20
+        :start media input:
+            media = H2O700ICRU
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = primary
+        library = egs_cones
+        type = EGS_ConeStack
+        axis = 0 0 -90 0 0 1
+        :start layer:
+            thickness = 10
+            top radii = 0.9 5.5
+            bottom radii = 1.8 5.5
+            media = AIR700ICRU W700ICRU
+        :stop layer:
+    :stop geometry:
+    :start geometry:
+        name = y_jaw_opening
+        library = egs_iplanes
+        axis = 0 0 -100 1 0 0
+        angles = -2.2906100426385 1.1457628381751
+    :stop geometry:
+    :start geometry:
+        name = y_jaw_body
+        library = egs_ndgeometry
+        type = EGS_XYZGeometry
+        x-planes = -10 10
+        y-planes = -10 10
+        z-planes = -71 -65
+        :start media input:
+            media = W700ICRU
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = y_jaw
+        library = egs_ndgeometry
+        dimensions = y_jaw_body y_jaw_opening
+        hownear method = 1
+        :start media input:
+            media = W700ICRU AIR700ICRU
+            set medium = 0 1
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = x_jaw_opening
+        library = egs_iplanes
+        axis = 0 0 -100 0 -1 0
+        angles = -0.57293869768349 2.8624052261117
+    :stop geometry:
+    :start geometry:
+        name = x_jaw_body
+        library = egs_ndgeometry
+        type = EGS_XYZGeometry
+        x-planes = -10 10
+        y-planes = -10 10
+        z-planes = -63 -57
+        :start media input:
+            media = W700ICRU
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = x_jaw
+        library = egs_ndgeometry
+        dimensions = x_jaw_body x_jaw_opening
+        hownear method = 1
+        :start media input:
+            media = W700ICRU AIR700ICRU
+            set medium = 0 1
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = tips
+        library = egs_iplanes
+        axis = 0 0 -100 0 -1 0
+        angles = -4.5739212599009 4.5739212599009
+    :stop geometry:
+    :start geometry:
+        name = rows
+        library = egs_iplanes
+        axis = 0 0 -100 1 0 0
+        angles = -5.7105931374996 -5.4268124985728 -5.1427645578842 -4.8584629190343 -4.5739212599009 -4.289153328819 -4.0041729407094 -3.718993973158 -3.4336303624505 -3.1480960995628 -2.8624052261117 -2.5765718302688 -2.2906100426385 -2.0045340321059 -1.7183580016555 -1.4320961841646 -1.1457628381751 -0.85937224364468 -0.57293869768349 -0.28647651027707 0 0.28647651027707 0.57293869768349 0.85937224364468 1.1457628381751 1.4320961841646 1.7183580016555 2.0045340321059 2.2906100426385 2.5765718302688 2.8624052261117 3.1480960995628 3.4336303624505 3.718993973158 4.0041729407094 4.289153328819 4.5739212599009 4.8584629190343 5.1427645578842 5.4268124985728 5.7105931374996
+    :stop geometry:
+    :start geometry:
+        name = mlc_body
+        library = egs_ndgeometry
+        type = EGS_XYZGeometry
+        x-planes = -10 10
+        y-planes = -10 10
+        z-planes = -52 -46
+        :start media input:
+            media = W700ICRU
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = mlc
+        library = egs_ndgeometry
+        dimensions = mlc_body tips rows
+        hownear method = 1
+        :start media input:
+            media = W700ICRU AIR700ICRU
+            set medium = 0 0 1
+            set medium = 4 4 1
+            set medium = 8 8 1
+            set medium = 12 12 1
+            set medium = 16 16 1
+            set medium = 20 20 1
+            set medium = 24 24 1
+            set medium = 28 28 1
+            set medium = 32 32 1
+            set medium = 36 36 1
+            set medium = 40 40 1
+            set medium = 44 44 1
+            set medium = 48 48 1
+            set medium = 52 52 1
+            set medium = 56 56 1
+            set medium = 60 60 1
+            set medium = 64 64 1
+            set medium = 68 68 1
+            set medium = 72 72 1
+            set medium = 76 76 1
+            set medium = 80 80 1
+            set medium = 84 84 1
+            set medium = 88 88 1
+            set medium = 92 92 1
+            set medium = 96 96 1
+            set medium = 100 100 1
+            set medium = 104 104 1
+            set medium = 108 108 1
+            set medium = 112 112 1
+            set medium = 116 116 1
+            set medium = 120 120 1
+            set medium = 124 124 1
+            set medium = 128 128 1
+            set medium = 132 132 1
+            set medium = 136 136 1
+            set medium = 140 140 1
+            set medium = 144 144 1
+            set medium = 148 148 1
+            set medium = 152 152 1
+            set medium = 156 156 1
+        :stop media input:
+    :stop geometry:
+    :start geometry:
+        name = linac
+        library = egs_genvelope
+        base geometry = air_world
+        inscribed geometries = water primary y_jaw x_jaw mlc
+    :stop geometry:
+    simulation geometry = linac
+:stop geometry definition:
+
+:start source definition:
+    :start source:
+        name = photons
+        library = egs_collimated_source
+        charge = 0
+        distance = 100
+        :start source shape:
+            library = egs_circle
+            radius = 0.06
+            :start transformation:
+                translation = 0 0 -100
+            :stop transformation:
+        :stop source shape:
+        :start target shape:
+            library = egs_rectangle
+            rectangle = -8 -8 8 8
+            :start transformation:
+                translation = 0 0 0
+            :stop transformation:
+        :stop target shape:
+        :start spectrum:
+            type = tabulated spectrum
+            spectrum mode = 0
+            energies = 0.05 0.5 1 2 3 4 5 6
+            probabilities = 0.12 0.25 0.32 0.16 0.08 0.05 0.02
+        :stop spectrum:
+    :stop source:
+    simulation source = photons
+:stop source definition:
+
+:start ausgab object definition:
+    :start ausgab object:
+        name = synthetic_offset
+        library = egs_dose_scoring
+        region dose = no
+        medium dose = no
+        :start output dose file:
+            geometry name = water
+            file type = 3ddose
+        :stop output dose file:
+    :stop ausgab object:
+:stop ausgab object definition:
+
+:start MC transport parameter:
+    Global ECUT = 0.700
+    Global PCUT = 0.010
+    Rayleigh scattering = Off
+    Electron-step algorithm = EGSnrc
+    Boundary crossing algorithm = EXACT
+:stop MC transport parameter:
+
+:start view control:
+    set color = AIR700ICRU 175 215 235 10
+    set color = W700ICRU 190 145 65 255
+    set color = H2O700ICRU 20 155 205 75
+:stop view control:

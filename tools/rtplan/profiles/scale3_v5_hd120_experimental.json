@@ -1,0 +1,79 @@
+{
+  "schema": "dosimetry.coordinate_profile.v1",
+  "name": "scale3_v5_hd120_experimental",
+  "status": "experimental",
+  "log_version": 5.0,
+  "axis_scale_code": 3,
+  "mlc_model_code": 3,
+  "mappings": {
+    "gantry_deg": {
+      "sign": -1,
+      "offset_deg": 180
+    },
+    "collimator_deg": {
+      "sign": -1,
+      "offset_deg": 180
+    },
+    "couch_rotation_deg": {
+      "sign": -1,
+      "offset_deg": 180
+    },
+    "X": {
+      "swap": false,
+      "first_sign": -1,
+      "second_sign": 1
+    },
+    "Y": {
+      "swap": false,
+      "first_sign": -1,
+      "second_sign": 1
+    },
+    "MLCX": {
+      "dicom_bank1_log_bank": 2,
+      "dicom_bank2_log_bank": 1,
+      "reverse_pairs_in_both_banks": false,
+      "bank1_sign": -1,
+      "bank2_sign": 1
+    }
+  },
+  "static_template_axes": [
+    "collimator_deg",
+    "couch_rotation_deg"
+  ],
+  "ambiguous_angle_candidates": {
+    "collimator_deg": [
+      {
+        "sign": -1,
+        "offset_deg": 180
+      },
+      {
+        "sign": 1,
+        "offset_deg": 270
+      }
+    ],
+    "couch_rotation_deg": [
+      {
+        "sign": -1,
+        "offset_deg": 180
+      },
+      {
+        "sign": 1,
+        "offset_deg": 180
+      }
+    ]
+  },
+  "diagnostic_guards": {
+    "min_matched_fraction": 0.9,
+    "max_relative_mu_difference": 0.001,
+    "max_gantry_rms_deg": 0.1,
+    "max_jaw_rms_mm": 0.2,
+    "max_mlc_rms_mm": 0.25,
+    "max_static_angle_difference_deg": 0.2,
+    "max_static_translation_difference_mm": 0.5
+  },
+  "notes": [
+    "Candidate profile inferred from one plan/log comparison, not a vendor specification or clinical validation.",
+    "Static collimator and couch angle values come from the original plan, not the ambiguous transforms.",
+    "Diagnostic thresholds are research software guards, not clinical QA tolerances."
+  ]
+}

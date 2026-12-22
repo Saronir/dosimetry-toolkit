@@ -1,1 +1,1 @@
-"""Research-only photon source analysis and uncollided water kerma."""
+"""Research-only source analysis, synthetic linac tests and water benchmarks."""
