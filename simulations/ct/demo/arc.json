@@ -1,0 +1,669 @@
+{
+  "schema": "dosimetry.synthetic_arc.ct.v1",
+  "clinical_use": false,
+  "mode": "transport",
+  "spec": {
+    "steps": 48,
+    "histories": 400000,
+    "seed": 7101,
+    "start": 300.0,
+    "sweep": 240.0,
+    "collimator": 15.0,
+    "amplitude": 30.0,
+    "field": "dynamic"
+  },
+  "jobs": [
+    {
+      "step": 0,
+      "gantry_deg": 302.5,
+      "collimator_deg": 16.9620938769,
+      "t0": 0.0,
+      "t1": 0.5,
+      "mu0": 0.0,
+      "mu1": 3.0,
+      "weight": 0.015,
+      "ranmar": [
+        7101,
+        17000
+      ]
+    },
+    {
+      "step": 1,
+      "gantry_deg": 307.5,
+      "collimator_deg": 20.8527096605,
+      "t0": 0.5,
+      "t1": 1.0,
+      "mu0": 3.0,
+      "mu1": 6.0,
+      "weight": 0.015,
+      "ranmar": [
+        7101,
+        17001
+      ]
+    },
+    {
+      "step": 2,
+      "gantry_deg": 312.5,
+      "collimator_deg": 24.6431839591,
+      "t0": 1.0,
+      "t1": 1.5,
+      "mu0": 6.0,
+      "mu1": 9.0,
+      "weight": 0.015,
+      "ranmar": [
+        7101,
+        17002
+      ]
+    },
+    {
+      "step": 3,
+      "gantry_deg": 317.5,
+      "collimator_deg": 28.2686607066,
+      "t0": 1.5,
+      "t1": 2.0,
+      "mu0": 9.0,
+      "mu1": 12.0,
+      "weight": 0.015,
+      "ranmar": [
+        7101,
+        17003
+      ]
+    },
+    {
+      "step": 4,
+      "gantry_deg": 322.5,
+      "collimator_deg": 31.6671069906,
+      "t0": 2.0,
+      "t1": 2.5,
+      "mu0": 12.0,
+      "mu1": 15.5,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17004
+      ]
+    },
+    {
+      "step": 5,
+      "gantry_deg": 327.5,
+      "collimator_deg": 34.780374453,
+      "t0": 2.5,
+      "t1": 3.0,
+      "mu0": 15.5,
+      "mu1": 19.0,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17005
+      ]
+    },
+    {
+      "step": 6,
+      "gantry_deg": 332.5,
+      "collimator_deg": 37.5551942244,
+      "t0": 3.0,
+      "t1": 3.5,
+      "mu0": 19.0,
+      "mu1": 22.5,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17006
+      ]
+    },
+    {
+      "step": 7,
+      "gantry_deg": 337.5,
+      "collimator_deg": 39.9440883691,
+      "t0": 3.5,
+      "t1": 4.0,
+      "mu0": 22.5,
+      "mu1": 26.0,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17007
+      ]
+    },
+    {
+      "step": 8,
+      "gantry_deg": 342.5,
+      "collimator_deg": 41.906182246,
+      "t0": 4.0,
+      "t1": 4.5,
+      "mu0": 26.0,
+      "mu1": 31.25,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17008
+      ]
+    },
+    {
+      "step": 9,
+      "gantry_deg": 347.5,
+      "collimator_deg": 43.4079038849,
+      "t0": 4.5,
+      "t1": 5.0,
+      "mu0": 31.25,
+      "mu1": 36.5,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17009
+      ]
+    },
+    {
+      "step": 10,
+      "gantry_deg": 352.5,
+      "collimator_deg": 44.4235584121,
+      "t0": 5.0,
+      "t1": 5.5,
+      "mu0": 36.5,
+      "mu1": 41.75,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17010
+      ]
+    },
+    {
+      "step": 11,
+      "gantry_deg": 357.5,
+      "collimator_deg": 44.9357676972,
+      "t0": 5.5,
+      "t1": 6.0,
+      "mu0": 41.75,
+      "mu1": 47.0,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17011
+      ]
+    },
+    {
+      "step": 12,
+      "gantry_deg": 362.5,
+      "collimator_deg": 44.9357676972,
+      "t0": 6.0,
+      "t1": 6.5,
+      "mu0": 47.0,
+      "mu1": 53.0,
+      "weight": 0.03,
+      "ranmar": [
+        7101,
+        17012
+      ]
+    },
+    {
+      "step": 13,
+      "gantry_deg": 367.5,
+      "collimator_deg": 44.4235584121,
+      "t0": 6.5,
+      "t1": 7.0,
+      "mu0": 53.0,
+      "mu1": 59.0,
+      "weight": 0.03,
+      "ranmar": [
+        7101,
+        17013
+      ]
+    },
+    {
+      "step": 14,
+      "gantry_deg": 372.5,
+      "collimator_deg": 43.4079038849,
+      "t0": 7.0,
+      "t1": 7.5,
+      "mu0": 59.0,
+      "mu1": 65.0,
+      "weight": 0.03,
+      "ranmar": [
+        7101,
+        17014
+      ]
+    },
+    {
+      "step": 15,
+      "gantry_deg": 377.5,
+      "collimator_deg": 41.906182246,
+      "t0": 7.5,
+      "t1": 8.0,
+      "mu0": 65.0,
+      "mu1": 71.0,
+      "weight": 0.03,
+      "ranmar": [
+        7101,
+        17015
+      ]
+    },
+    {
+      "step": 20,
+      "gantry_deg": 402.5,
+      "collimator_deg": 28.2686607066,
+      "t0": 10.0,
+      "t1": 10.5,
+      "mu0": 71.0,
+      "mu1": 75.0,
+      "weight": 0.02,
+      "ranmar": [
+        7101,
+        17020
+      ]
+    },
+    {
+      "step": 21,
+      "gantry_deg": 407.5,
+      "collimator_deg": 24.6431839591,
+      "t0": 10.5,
+      "t1": 11.0,
+      "mu0": 75.0,
+      "mu1": 79.0,
+      "weight": 0.02,
+      "ranmar": [
+        7101,
+        17021
+      ]
+    },
+    {
+      "step": 22,
+      "gantry_deg": 412.5,
+      "collimator_deg": 20.8527096605,
+      "t0": 11.0,
+      "t1": 11.5,
+      "mu0": 79.0,
+      "mu1": 83.0,
+      "weight": 0.02,
+      "ranmar": [
+        7101,
+        17022
+      ]
+    },
+    {
+      "step": 23,
+      "gantry_deg": 417.5,
+      "collimator_deg": 16.9620938769,
+      "t0": 11.5,
+      "t1": 12.0,
+      "mu0": 83.0,
+      "mu1": 87.0,
+      "weight": 0.02,
+      "ranmar": [
+        7101,
+        17023
+      ]
+    },
+    {
+      "step": 24,
+      "gantry_deg": 422.5,
+      "collimator_deg": 13.0379061231,
+      "t0": 12.0,
+      "t1": 12.5,
+      "mu0": 87.0,
+      "mu1": 92.25,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17024
+      ]
+    },
+    {
+      "step": 25,
+      "gantry_deg": 427.5,
+      "collimator_deg": 9.1472903395,
+      "t0": 12.5,
+      "t1": 13.0,
+      "mu0": 92.25,
+      "mu1": 97.5,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17025
+      ]
+    },
+    {
+      "step": 26,
+      "gantry_deg": 432.5,
+      "collimator_deg": 5.3568160409,
+      "t0": 13.0,
+      "t1": 13.5,
+      "mu0": 97.5,
+      "mu1": 102.75,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17026
+      ]
+    },
+    {
+      "step": 27,
+      "gantry_deg": 437.5,
+      "collimator_deg": 1.7313392934,
+      "t0": 13.5,
+      "t1": 14.0,
+      "mu0": 102.75,
+      "mu1": 108.0,
+      "weight": 0.02625,
+      "ranmar": [
+        7101,
+        17027
+      ]
+    },
+    {
+      "step": 28,
+      "gantry_deg": 442.5,
+      "collimator_deg": -1.6671069906,
+      "t0": 14.0,
+      "t1": 14.5,
+      "mu0": 108.0,
+      "mu1": 113.75,
+      "weight": 0.02875,
+      "ranmar": [
+        7101,
+        17028
+      ]
+    },
+    {
+      "step": 29,
+      "gantry_deg": 447.5,
+      "collimator_deg": -4.780374453,
+      "t0": 14.5,
+      "t1": 15.0,
+      "mu0": 113.75,
+      "mu1": 119.5,
+      "weight": 0.02875,
+      "ranmar": [
+        7101,
+        17029
+      ]
+    },
+    {
+      "step": 30,
+      "gantry_deg": 452.5,
+      "collimator_deg": -7.5551942244,
+      "t0": 15.0,
+      "t1": 15.5,
+      "mu0": 119.5,
+      "mu1": 125.25,
+      "weight": 0.02875,
+      "ranmar": [
+        7101,
+        17030
+      ]
+    },
+    {
+      "step": 31,
+      "gantry_deg": 457.5,
+      "collimator_deg": -9.9440883691,
+      "t0": 15.5,
+      "t1": 16.0,
+      "mu0": 125.25,
+      "mu1": 131.0,
+      "weight": 0.02875,
+      "ranmar": [
+        7101,
+        17031
+      ]
+    },
+    {
+      "step": 32,
+      "gantry_deg": 462.5,
+      "collimator_deg": -11.906182246,
+      "t0": 16.0,
+      "t1": 16.5,
+      "mu0": 131.0,
+      "mu1": 134.75,
+      "weight": 0.01875,
+      "ranmar": [
+        7101,
+        17032
+      ]
+    },
+    {
+      "step": 33,
+      "gantry_deg": 467.5,
+      "collimator_deg": -13.4079038849,
+      "t0": 16.5,
+      "t1": 17.0,
+      "mu0": 134.75,
+      "mu1": 138.5,
+      "weight": 0.01875,
+      "ranmar": [
+        7101,
+        17033
+      ]
+    },
+    {
+      "step": 34,
+      "gantry_deg": 472.5,
+      "collimator_deg": -14.4235584121,
+      "t0": 17.0,
+      "t1": 17.5,
+      "mu0": 138.5,
+      "mu1": 142.25,
+      "weight": 0.01875,
+      "ranmar": [
+        7101,
+        17034
+      ]
+    },
+    {
+      "step": 35,
+      "gantry_deg": 477.5,
+      "collimator_deg": -14.9357676972,
+      "t0": 17.5,
+      "t1": 18.0,
+      "mu0": 142.25,
+      "mu1": 146.0,
+      "weight": 0.01875,
+      "ranmar": [
+        7101,
+        17035
+      ]
+    },
+    {
+      "step": 36,
+      "gantry_deg": 482.5,
+      "collimator_deg": -14.9357676972,
+      "t0": 18.0,
+      "t1": 18.5,
+      "mu0": 146.0,
+      "mu1": 150.5,
+      "weight": 0.0225,
+      "ranmar": [
+        7101,
+        17036
+      ]
+    },
+    {
+      "step": 37,
+      "gantry_deg": 487.5,
+      "collimator_deg": -14.4235584121,
+      "t0": 18.5,
+      "t1": 19.0,
+      "mu0": 150.5,
+      "mu1": 155.0,
+      "weight": 0.0225,
+      "ranmar": [
+        7101,
+        17037
+      ]
+    },
+    {
+      "step": 38,
+      "gantry_deg": 492.5,
+      "collimator_deg": -13.4079038849,
+      "t0": 19.0,
+      "t1": 19.5,
+      "mu0": 155.0,
+      "mu1": 159.5,
+      "weight": 0.0225,
+      "ranmar": [
+        7101,
+        17038
+      ]
+    },
+    {
+      "step": 39,
+      "gantry_deg": 497.5,
+      "collimator_deg": -11.906182246,
+      "t0": 19.5,
+      "t1": 20.0,
+      "mu0": 159.5,
+      "mu1": 164.0,
+      "weight": 0.0225,
+      "ranmar": [
+        7101,
+        17039
+      ]
+    },
+    {
+      "step": 40,
+      "gantry_deg": 502.5,
+      "collimator_deg": -9.9440883691,
+      "t0": 20.0,
+      "t1": 20.5,
+      "mu0": 164.0,
+      "mu1": 169.5,
+      "weight": 0.0275,
+      "ranmar": [
+        7101,
+        17040
+      ]
+    },
+    {
+      "step": 41,
+      "gantry_deg": 507.5,
+      "collimator_deg": -7.5551942244,
+      "t0": 20.5,
+      "t1": 21.0,
+      "mu0": 169.5,
+      "mu1": 175.0,
+      "weight": 0.0275,
+      "ranmar": [
+        7101,
+        17041
+      ]
+    },
+    {
+      "step": 42,
+      "gantry_deg": 512.5,
+      "collimator_deg": -4.780374453,
+      "t0": 21.0,
+      "t1": 21.5,
+      "mu0": 175.0,
+      "mu1": 180.5,
+      "weight": 0.0275,
+      "ranmar": [
+        7101,
+        17042
+      ]
+    },
+    {
+      "step": 43,
+      "gantry_deg": 517.5,
+      "collimator_deg": -1.6671069906,
+      "t0": 21.5,
+      "t1": 22.0,
+      "mu0": 180.5,
+      "mu1": 186.0,
+      "weight": 0.0275,
+      "ranmar": [
+        7101,
+        17043
+      ]
+    },
+    {
+      "step": 44,
+      "gantry_deg": 522.5,
+      "collimator_deg": 1.7313392934,
+      "t0": 22.0,
+      "t1": 22.5,
+      "mu0": 186.0,
+      "mu1": 189.5,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17044
+      ]
+    },
+    {
+      "step": 45,
+      "gantry_deg": 527.5,
+      "collimator_deg": 5.3568160409,
+      "t0": 22.5,
+      "t1": 23.0,
+      "mu0": 189.5,
+      "mu1": 193.0,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17045
+      ]
+    },
+    {
+      "step": 46,
+      "gantry_deg": 532.5,
+      "collimator_deg": 9.1472903395,
+      "t0": 23.0,
+      "t1": 23.5,
+      "mu0": 193.0,
+      "mu1": 196.5,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17046
+      ]
+    },
+    {
+      "step": 47,
+      "gantry_deg": 537.5,
+      "collimator_deg": 13.0379061231,
+      "t0": 23.5,
+      "t1": 24.0,
+      "mu0": 196.5,
+      "mu1": 200.0,
+      "weight": 0.0175,
+      "ranmar": [
+        7101,
+        17047
+      ]
+    }
+  ],
+  "duration_s": 24,
+  "total_mu": 200,
+  "frame_count": 673,
+  "grid": {
+    "n": 41,
+    "pitch_mm": 5,
+    "axes": "ZYX",
+    "positive_z": "down",
+    "centre_mm": [
+      0,
+      0,
+      0
+    ]
+  },
+  "phantom": {
+    "report_sha256": "444a86179dc2a8920bcb175d7d62a3cfcdcd3a6ed500e2af663c93a2d51c46e3",
+    "media": [
+      "AIR700ICRU",
+      "LUNG700ICRU",
+      "H2O700ICRU",
+      "ICRUTISSUE700ICRU",
+      "ICRPBONE700ICRU"
+    ],
+    "purpose": "synthetic-example",
+    "egsphant_sha256": "dd292d1fb49cfb1473202bf26ab98a10e06cd2e2c02f9038d784443ce30b929c",
+    "voxels_sha256": "2701077d39096b367ec43af1398d63f56736db820e1476ae1a3c6fa85a95971a"
+  },
+  "machine_sha256": "88d0cde25bfb82cb91ff61e1fdcbd6682206c93e560c5325f7c3c0f4ecffebe8",
+  "delivery_sha256": "4183e5fde4e24ef98010a086be5783c2767317201e225b8b70ddf649bf6b6043",
+  "engine": {
+    "engine": "egs_app",
+    "executable_sha256": "43d02513eba59a1b9de67b23fdada5e63f761a4e119b2e6ae0715849ebc7f056",
+    "pegs_sha256": "d14da7bfe0c568f2de91d26870163285b27bdcd3a2056b736c921a49756dedd5"
+  },
+  "peak": 5.791028912500001e-12,
+  "layers_sha256": "883008d9aa13b004bbdac0351eb52f97c70d2cdbbdc8749bca7d2956d914ccc3"
+}

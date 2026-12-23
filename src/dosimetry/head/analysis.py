@@ -13,7 +13,7 @@ from .model import load_model
 from .transport import check_log, checked_grid, digest, write_json
 
 
-def read_case(m, out, name, *, folder=None, gantry=None):
+def read_case(m, out, name, *, folder=None, gantry=None, phantom=None):
     folder = Path(out) / name if folder is None else Path(folder)
     run = json.loads((folder / "run.json").read_text())
     deck = folder / "model.egsinp"
@@ -23,7 +23,9 @@ def read_case(m, out, name, *, folder=None, gantry=None):
         or run["dose_file"] != dose.name
         or run["dose_sha256"] != digest(dose)
         or run["deck_sha256"] != digest(deck)
-        or render(m, name, run["histories"], run["ranmar"], gantry=gantry) != deck.read_text()
+        or run.get("phantom_sha256") != (phantom["egsphant_sha256"] if phantom else None)
+        or render(m, name, run["histories"], run["ranmar"], gantry=gantry, phantom=phantom)
+        != deck.read_text()
     ):
         raise ValueError(f"{name} input or score differs from the original run")
     check_log(
@@ -32,6 +34,7 @@ def read_case(m, out, name, *, folder=None, gantry=None):
         run["histories"],
         run["ranmar"],
         m["sad_mm"],
+        phantom=phantom,
     )
     return checked_grid(m, dose, centered=gantry is not None), run
 
@@ -58,7 +61,9 @@ def extract(m, grid):
     upper = (cax * cerr).mean(axis=(1, 2))
     field = m["water"]
     centroid = (
-        [float((plane * x).sum() / total), float((plane * y[:, None]).sum() / total)] if total else None
+        [float((plane * x).sum() / total), float((plane * y[:, None]).sum() / total)]
+        if total
+        else None
     )
     info = dict(
         slab_mm=[float(10 * grid.z[lo]), float(10 * grid.z[hi + 1])],
@@ -70,7 +75,9 @@ def extract(m, grid):
         central_mean_slab_perfect_correlation_error=float(upper[mask].mean()),
         high_voxel_uncertainty=summary(grid),
     )
-    return info, dict(plane=plane, x=x, y=y, z=z, depth=depth, upper=upper, profile=plane[center].mean(0))
+    return info, dict(
+        plane=plane, x=x, y=y, z=z, depth=depth, upper=upper, profile=plane[center].mean(0)
+    )
 
 
 def analyze(m, out, names, plots=True):

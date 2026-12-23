@@ -1,0 +1,6 @@
+# Playback bundles use exact file checksums, including line endings.
+simulations/ct/demo/* -text
+simulations/arc/demo/* -text
+simulations/ct/demo/*.egsphant binary
+*.ctvox binary
+*.f32 binary

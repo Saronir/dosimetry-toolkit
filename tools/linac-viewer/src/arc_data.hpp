@@ -1,5 +1,6 @@
 #pragma once
 #include "session.hpp"
+#include "ct_data.hpp"
 #include <QtEndian>
 #include <algorithm>
 #include <array>
@@ -28,6 +29,7 @@ struct Interval {
 };
 
 struct Data {
+    CtVolume ct;
     linac::Machine machine;
     linac::Sequence sequence;
     std::vector<Interval> intervals;
@@ -63,13 +65,14 @@ struct Data {
         QFile file(fileName);
         check(file.open(QFile::ReadOnly) && file.size() < 1048576, "Cannot open arc.json");
         auto doc = QJsonDocument::fromJson(file.readAll()).object();
-        auto spec = doc["spec"].toObject(), water = doc["water"].toObject();
+        bool voxel = doc["schema"].toString() == "dosimetry.synthetic_arc.ct.v1";
+        auto spec = doc["spec"].toObject(), water = doc[voxel ? "grid" : "water"].toObject();
         auto jobs = doc["jobs"].toArray();
         QString mode = doc["mode"].toString();
         histories = spec["histories"].toInt();
         steps = spec["steps"].toInt();
         pattern = spec["field"].toString();
-        check(doc["schema"].toString() == "dosimetry.synthetic_arc.v1" &&
+        check((voxel || doc["schema"].toString() == "dosimetry.synthetic_arc.v1") &&
                   !doc["clinical_use"].toBool(true) && (mode == "geometry" || mode == "transport") &&
                   doc["duration_s"].toInt() == 24 && doc["total_mu"].toInt() == 200 &&
                   water["n"].toInt() == N && water["pitch_mm"].toInt() == 5 &&
@@ -79,6 +82,12 @@ struct Data {
                   (pattern == "dynamic" || pattern == "offset" || pattern == "open"),
               "Expected a synthetic 41³ arc bundle");
         QDir dir = QFileInfo(fileName).absoluteDir();
+        if (voxel)
+            ct.load(dir, doc["phantom"].toObject(), N);
+        else
+            check(!doc.contains("phantom") && !dir.exists("phantom.ctvox") &&
+                      !dir.exists("phantom.json") && !dir.exists("phantom.egsphant"),
+                  "Unexpected CT data in a water bundle");
         auto checked = [&](const QString &name, const QString &key, qint64 limit) {
             QFile f(dir.filePath(name));
             check(f.open(QFile::ReadOnly) && f.size() > 0 && f.size() <= limit, "Cannot load " + name);
@@ -159,6 +168,7 @@ struct Data {
             auto it = increments.cbegin() + i * volume;
             check(*std::max_element(it, it + volume) > 0, "Empty dose increment");
         }
+        ct.normalize(sum);
         check(std::abs(*std::max_element(sum.begin(), sum.end()) - 1.) < 1e-6,
               "Invalid peak normalization");
     }

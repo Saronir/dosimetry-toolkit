@@ -9,7 +9,7 @@ from .arc_io import execute, verify_arc
 def register_arc(sub):
     p = sub.add_parser(
         "arc",
-        help="Prepare or run a synthetic rotating-head arc in fixed water",
+        help="Prepare or run a synthetic rotating-head arc in water or a fixed CT voxel phantom",
         allow_abbrev=False,
     )
     p.add_argument("--out", required=True, type=Path)
@@ -19,6 +19,7 @@ def register_arc(sub):
     p.add_argument(
         "--resume", action="store_true", help="Recover a partial --run using the saved design"
     )
+    p.add_argument("--phantom", type=Path, help="Prepared CT phantom directory. Omit for water")
     p.add_argument("--workers", type=int, default=1)
     for name, help_text in dict(
         steps="Time subdivisions, multiple of 12",
@@ -56,12 +57,15 @@ def command(a):
                 raise ValueError(
                     "Resume reads saved settings. Only supply --run, --resume, --out and optionally --workers"
                 )
+            if a.phantom is not None:
+                print(f"Using prepared CT phantom from {a.phantom}")
             meta = execute(
                 a.out,
                 None if a.resume else Spec(**options),
                 run=a.run,
                 resume=a.resume,
                 workers=a.workers,
+                phantom_dir=a.phantom,
             )
         else:
             meta = verify_arc(a.out, display_only=a.display_only)
@@ -75,7 +79,8 @@ def command(a):
             f"Synthetic {meta['mode']} | {meta['frame_count']} frames | {n} active intervals | {meta['total_mu']} MU"
         )
         if meta["mode"] == "transport":
-            print(f"{n * meta['spec']['histories']:,} histories | relative water dose only")
+            medium = "dose to medium" if "phantom" in meta else "water dose"
+            print(f"{n * meta['spec']['histories']:,} histories | relative {medium} only")
         print(a.out / "arc.json")
     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
         raise SystemExit(f"Arc stopped. {exc}") from exc

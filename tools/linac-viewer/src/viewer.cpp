@@ -393,7 +393,7 @@ int main(int argc, char **argv) {
         auto args = p.positionalArguments();
         if (args.size() == 1 && QFileInfo(args[0]).fileName() == "arc.json")
             return arc::run(app, p, args[0]);
-        for (QString name : {"plane", "slice", "seconds", "final-dose", "frames"})
+        for (QString name : {"plane", "slice", "seconds", "final-dose", "frames","layer"})
             check(!p.isSet(name), "This option requires an arc.json bundle");
         Window w;
         bool ok = false;

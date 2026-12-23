@@ -1,4 +1,16 @@
-# Verification of toolkit v0.7.0
+# Verification of toolkit v0.8.0
+
+## CT voxel transport
+
+The [CT test](simulations/ct/README.md) used an artificial 84-slice series and a seven-insert calibration. At 5 mm resolution the grid contains 68,921 voxels and 4,681.047 g. The medium counts are 27,684 air, 8,006 lung, 30,417 water, 1,241 tissue and 1,573 bone. The synthetic inserts are uniform by construction, so the measured zero standard deviations provide no information about real scanner noise.
+
+The native regression compares the original water volume with a density-one water EGSphant under identical source and RNG settings. Every dose and uncertainty voxel agreed exactly in the test build. Changing density while holding water composition constant changed distal dose. Another test exercises restart using only the saved phantom. DICOM tests cover signed input, reversed slice order, flipped and transposed planes, padding, partial volumes, non-monotonic calibration, tampering and the asymmetric superior marker.
+
+The final arc ran 44 active positions × 400,000 histories, with 4 beam-off positions omitted. Across 1,681 non-air voxels at or above half the non-air peak, median propagated relative uncertainty was 5.80% and the 95th percentile was 6.82%. The largest difference between summed float32 display increments and the full-precision normalized volume was below 3 × 10⁻⁸. These figures describe this synthetic experiment only. No scanner, linac or treatment workflow was commissioned.
+
+Run `DOSIMETRY_TEST_EGS=1 python -m pytest -q` with the optional CT, log and test dependencies installed. The four CTest targets include offscreen regression checks for both CT and water playback.
+
+## Verification of toolkit v0.7.0
 
 ## Synthetic rotating head
 

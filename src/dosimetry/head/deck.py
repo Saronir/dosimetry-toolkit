@@ -1,4 +1,4 @@
-"""Generate stand-alone egs_app input. EGSnrc coordinates are in cm, water is fixed in the room."""
+"""Generate stand-alone egs_app input. EGSnrc coordinates are in cm, the phantom is fixed in the room."""
 
 from __future__ import annotations
 
@@ -44,7 +44,9 @@ def planes(name, axis, positions, sad, ssd):
     # In the downstream half-space local IPlanes coordinates are
     # (distance from focus, -axis.y*x + axis.x*y). Wedges turn about the source.
     angles = [math.degrees(math.atan2(p, sad)) for p in positions]
-    return geo(name, "iplanes", "axis = " + nums([0, 0, -ssd / 10, *axis, 0]), "angles = " + nums(angles))
+    return geo(
+        name, "iplanes", "axis = " + nums([0, 0, -ssd / 10, *axis, 0]), "angles = " + nums(angles)
+    )
 
 
 def _placement(gantry, collimator=0):
@@ -58,7 +60,7 @@ def _placement(gantry, collimator=0):
     return block("transformation", f"rotation = 0 {beta:.17g} {gamma:.17g}")
 
 
-def geometry(m, name, *, gantry=None):
+def geometry(m, name, *, gantry=None, phantom=None):
     f, p = m["fields"][name], m["primary"]
     sad, ssd = m["sad_mm"], m["water"]["ssd_mm"]
     angle = math.radians(f["collimator_deg"]) if gantry is None else 0.0
@@ -83,9 +85,18 @@ def geometry(m, name, *, gantry=None):
             raise ValueError("Arc requires a centred phantom clear of the rotating head")
         world = sad + max(h * 2, p["outer_radius_mm"])
         zlim = [-world, world]
+    if phantom is not None and gantry is None:
+        raise ValueError("Voxel phantoms require the centred room geometry")
+    voxel = geo(
+        "phantom",
+        "ndgeometry",
+        "type = EGS_XYZGeometry",
+        "egsphant file = ../phantom.egsphant",
+        "use egsphant densities = yes",
+    )
     g = [
         xyz("air_world", [-world, world], [-world, world], zlim, AIR),
-        xyz("water", x, y, z, WATER),
+        xyz("water", x, y, z, WATER) if phantom is None else voxel,
     ]
     front, back = p["z_mm"]
     cone = p["projected_radius_mm"] / sad
@@ -140,7 +151,7 @@ def geometry(m, name, *, gantry=None):
         slab("mlc", "tips rows", openings)
     else:
         g.append(xyz("mlc", [-h, h], [-h, h], [v - ssd for v in m["mlc_z_mm"]], W))
-    placed = ["water"]
+    placed = ["water" if phantom is None else "phantom"]
     for part in ("primary", "y_jaw", "x_jaw", "mlc"):
         c = 0 if part == "primary" else f["collimator_deg"]
         move = _placement(gantry, c) if gantry is not None else None
@@ -208,7 +219,7 @@ def source(m, *, gantry=None):
     return block("source definition", beam, "simulation source = photons")
 
 
-def render(m, name, histories, seeds, scorer=None, *, gantry=None):
+def render(m, name, histories, seeds, scorer=None, *, gantry=None, phantom=None):
     validate(m)
     if name not in m["fields"]:
         raise ValueError("Unknown test field")
@@ -224,21 +235,23 @@ def render(m, name, histories, seeds, scorer=None, *, gantry=None):
     scorer = scorer or ("synthetic_" + name)
     if not re.fullmatch(r"[a-z][a-z0-9_]{0,40}", scorer):
         raise ValueError("Invalid scorer name")
+    medium_name = "water" if phantom is None else "phantom"
+    binding = "" if phantom is None else "\n# CT phantom SHA256 " + phantom["egsphant_sha256"]
     detector = block(
         "ausgab object",
         f"name = {scorer}",
         "library = egs_dose_scoring",
         "region dose = no",
         "medium dose = no",
-        block("output dose file", "geometry name = water", "file type = 3ddose"),
+        block("output dose file", f"geometry name = {medium_name}", "file type = 3ddose"),
     )
     return (
         "\n\n".join(
             [
-                f"# SYNTHETIC {name} | software tests only | egs_app -p 700icru | cm, MeV",
+                f"# SYNTHETIC {name} | software tests only | egs_app -p 700icru | cm, MeV{binding}",
                 block("run control", f"ncase = {histories}", "nbatch = 10"),
                 block("rng definition", "type = ranmar", f"initial seeds = {seeds[0]} {seeds[1]}"),
-                geometry(m, name, gantry=gantry),
+                geometry(m, name, gantry=gantry, phantom=phantom),
                 source(m, gantry=gantry),
                 block("ausgab object definition", detector),
                 block(
@@ -253,7 +266,11 @@ def render(m, name, histories, seeds, scorer=None, *, gantry=None):
                     "view control",
                     f"set color = {AIR} 175 215 235 10",
                     f"set color = {W} 190 145 65 255",
-                    f"set color = {WATER} 20 155 205 75",
+                    *(
+                        [f"set color = {WATER} 20 155 205 75"]
+                        if phantom is None or WATER in phantom["media"]
+                        else []
+                    ),
                 ),
             ]
         )

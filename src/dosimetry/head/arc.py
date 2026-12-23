@@ -117,9 +117,9 @@ def schedule(spec):
     return jobs
 
 
-def job_input(spec, job):
+def job_input(spec, job, phantom=None):
     g, m = model(spec, Fraction(2 * job["step"] + 1, 2 * spec.steps))
-    return m, render(m, "open", spec.histories, job["ranmar"], gantry=g)
+    return m, render(m, "open", spec.histories, job["ranmar"], gantry=g, phantom=phantom)
 
 
 def frames(spec):
@@ -155,8 +155,8 @@ def playback(folder, spec):
     return len(points)
 
 
-def description(spec, mode):
-    return dict(
+def description(spec, mode, phantom=None):
+    result = dict(
         schema=SCHEMA,
         clinical_use=False,
         mode=mode,
@@ -167,3 +167,8 @@ def description(spec, mode):
         frame_count=len(frames(spec)),
         water=dict(n=N, pitch_mm=PITCH, axes="ZYX", positive_z="down", centre_mm=[0, 0, 0]),
     )
+    if phantom is not None:
+        from .ct import CT_ARC
+
+        result.update(schema=CT_ARC, grid=result.pop("water"), phantom=phantom)
+    return result

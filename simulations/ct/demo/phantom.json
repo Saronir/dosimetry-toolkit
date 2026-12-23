@@ -1,0 +1,127 @@
+{
+  "schema": "dosimetry.ct_phantom.v1",
+  "clinical_use": false,
+  "calibration": {
+    "schema": "dosimetry.ct_mass_density.v1",
+    "purpose": "synthetic-example",
+    "hu": [
+      -1000.0,
+      -740.0,
+      -500.0,
+      0.0,
+      60.0,
+      450.0,
+      900.0
+    ],
+    "mass_density_g_cm3": [
+      0.0012048,
+      0.26,
+      0.5,
+      1.0,
+      1.05,
+      1.4214285714285715,
+      1.85
+    ],
+    "media": [
+      "AIR700ICRU",
+      "LUNG700ICRU",
+      "H2O700ICRU",
+      "ICRUTISSUE700ICRU",
+      "ICRPBONE700ICRU"
+    ],
+    "min_density_g_cm3": [
+      0,
+      0.03,
+      0.75,
+      1.025,
+      1.25
+    ]
+  },
+  "grid": {
+    "n": 41,
+    "pitch_mm": 5,
+    "order": "ZYX",
+    "room_to_lps": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ]
+  },
+  "source": {
+    "shape_src": [
+      84,
+      108,
+      136
+    ],
+    "spacing_src_mm": [
+      2.5,
+      2.0,
+      1.6
+    ],
+    "first_centre_lps_mm": [
+      -96.0,
+      -115.0,
+      -78.75
+    ],
+    "orientation": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "isocentre_lps_mm": [
+      12.0,
+      -8.0,
+      25.0
+    ],
+    "centred": true,
+    "allow_air_padding": false,
+    "outside_fraction": 0.0,
+    "padding_pixels": 0,
+    "valid_pixels": 1108640,
+    "source_hu_range": [
+      -1000.0,
+      900.0
+    ],
+    "source_cropped": true
+  },
+  "media": [
+    "AIR700ICRU",
+    "LUNG700ICRU",
+    "H2O700ICRU",
+    "ICRUTISSUE700ICRU",
+    "ICRPBONE700ICRU"
+  ],
+  "counts": [
+    27684,
+    8006,
+    30417,
+    1241,
+    1573
+  ],
+  "mass_g": 4681.0468649122195,
+  "rho_range": [
+    0.001204799977131188,
+    1.850000023841858
+  ],
+  "hu_range": [
+    -1000.0,
+    900.0
+  ],
+  "egsphant_sha256": "dd292d1fb49cfb1473202bf26ab98a10e06cd2e2c02f9038d784443ce30b929c",
+  "voxels_sha256": "2701077d39096b367ec43af1398d63f56736db820e1476ae1a3c6fa85a95971a"
+}

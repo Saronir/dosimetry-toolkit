@@ -5,7 +5,7 @@ int main(int argc, char **argv) {
     QApplication app(argc, argv);
     try {
         using namespace arc;
-        check(argc == 2, "Expected a demo path");
+        check(argc == 2 || argc == 3, "Expected a demo path");
         Data d(argv[1]);
         check(d.transport() && d.intervals.size() == 44 && d.sequence.size() == 673, "Wrong arc size");
         auto state = [&](double t) { return d.sequence[d.at(t)]; };
@@ -56,6 +56,29 @@ int main(int argc, char **argv) {
         w.configure("XY", -5, false);
         check(patch(24, map) != last, "XY slice switch");
         w.configure("XZ", 0, false);
+        if (argc == 3) {
+            check(d.ct.present() && d.ct.media.size() == 5, "Missing calibrated phantom");
+            auto bone = index(XZ, 20, 26, 22), lung = index(XZ, 20, 13, 19);
+            check(d.ct.hu[bone] == 900 && d.ct.material(bone) == "Bone" &&
+                      std::abs(d.ct.rho[bone] - 1.85) < 1e-6,
+                  "Incorrect bone mapping");
+            check(d.ct.hu[lung] == -740 && d.ct.material(lung) == "Lung" &&
+                      std::abs(d.ct.rho[lung] - .26) < 1e-6,
+                  "Incorrect lung mapping");
+            check(d.ct.hu[index(XZ, 11, 22, 18)] == 900 && d.ct.hu[index(XZ, 29, 22, 18)] == 0,
+                  "Reversed superior marker");
+            w.configure("XZ", 0, false, "hu");
+            auto hu = patch(0, map);
+            check(hu == patch(23, map) && hu != last, "Changing CT background");
+            w.configure("XZ", 0, false, "material");
+            auto material = patch(0, map);
+            w.configure("XZ", 0, false, "density");
+            auto rho = patch(0, map);
+            check(material != rho && rho != hu && hu != material, "Identical CT layers");
+            w.configure("XZ", 0, false, "dose");
+            check(patch(24, map) != last, "Unmasked dose mode");
+        } else
+            check(!d.ct.present(), "Expected legacy water");
         w.selectAt(0);
         auto play = w.findChild<QPushButton *>("primary");
         check(play != nullptr, "Missing Play");

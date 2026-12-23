@@ -142,6 +142,8 @@ def main():
     register_study(sub)
     from .head.arc_cli import register_arc
     register_arc(sub)
+    from .head.ct_cli import register_ct
+    register_ct(sub)
     a=p.parse_args()
     if a.command not in ("analyze", "synthetic"):
         a.func(a)

@@ -61,6 +61,27 @@ inline void shell(QPainter &p, double x, QString title, QString subtitle, QStrin
     label(p, {x + 268, 118, 160, 42}, value, 29, color, right, true);
 }
 
+inline QColor grayCt(double hu) {
+    int v = qRound(16 + 213 * std::clamp((hu + 1000.) / 2000., 0., 1.));
+    return QColor(v, v, v);
+}
+inline QColor materialColor(int id) {
+    static const QColor colors[] = {"#172635", "#5ec6c1", "#4872a0", "#efa55c", "#eee6cb",
+                                    "#b495dc", "#739451", "#e37378", "#949aaa"};
+    return colors[id - 1];
+}
+inline QColor densityColor(double f) {
+    double t = std::clamp(f, 0., 1.);
+    return QColor::fromRgbF(.05 + .81 * t * t, .1 + .81 * t, .18 + .68 * std::sqrt(t));
+}
+inline QColor overlayColor(double hu, double dose) {
+    QColor gray = grayCt(hu);
+    double mix = std::min(.88, dose * 3.5);
+    QColor warm = QColor::fromHsvF((1. - std::clamp(dose, 0., 1.)) * .74, .85, .99);
+    auto channel = [&](int c) { return qRound((1 - mix) * gray.red() + mix * c); };
+    return QColor(channel(warm.red()), channel(warm.green()), channel(warm.blue()));
+}
+
 inline void gantry(QPainter &p, const Data &data, const State &s) {
     shell(p, 26, "Gantry", "Room view   /   XZ", degrees(s.gantry), cyan);
     p.save();
@@ -97,6 +118,13 @@ inline void gantry(QPainter &p, const Data &data, const State &s) {
         stroke(p, {-47, 9.4 * i}, {47, 9.4 * i}, QColor("#244b68"));
     }
     p.setBrush(Qt::NoBrush);
+    if (data.ct.present()) {
+        QImage ct(N, N, QImage::Format_RGB32);
+        for (int v = 0; v < N; v++)
+            for (int u = 0; u < N; u++)
+                ct.setPixel(u, v, grayCt(data.ct.hu[index(XZ, 20, u, v)]).rgb());
+        p.drawImage(QRectF(-47, -47, 94, 94), ct);
+    }
     p.setPen(QPen(blue, 1.5));
     p.drawRect(QRectF(-47, -47, 94, 94));
     p.save();
@@ -154,7 +182,10 @@ inline void gantry(QPainter &p, const Data &data, const State &s) {
     ring(p, 6, ink, 1.5);
     cross(p, 10, ink);
     p.restore();
-    label(p, {50, 554, 404, 26}, "Fixed water cube    ·    205 mm    ·    schematic", 15, dim, center);
+    label(p, {50, 554, 404, 26},
+          data.ct.present() ? "CT phantom    ·    205 mm    ·    schematic"
+                            : "Fixed water cube    ·    205 mm    ·    schematic",
+          15, dim, center);
 }
 
 inline void collimator(QPainter &p, const Data &data, const State &s) {
@@ -225,38 +256,81 @@ inline QColor heat(double f) {
     return QColor(mix(a.red(), b.red()), mix(a.green(), b.green()), mix(a.blue(), b.blue()));
 }
 
-inline void dose(QPainter &p, const Data &data, const State &s, Plane plane, int slice, bool final,
+inline void dose(QPainter &p, const Data &data, const State &s, Plane plane, int slice, QString layer,
                  QPointF mouse) {
     QString axes = plane == XZ ? "XZ" : plane == XY ? "XY" : "YZ";
     QString normal = plane == XZ ? "Y" : plane == XY ? "Z" : "X";
     QString detail = axes + " plane   /   " + normal + " = " + QString::number((slice - 20) * 5) + " mm";
+    const auto &ct = data.ct;
+    bool final = layer.endsWith("-final"), overlay = layer.startsWith("overlay");
+    bool hu = layer == "hu", density = layer == "density", material = layer == "material";
+    bool anatomical = hu || density || material;
     auto pixels = data.image(plane, slice, final ? 200. : s.mu);
     bool hovering = mapBox.contains(mouse);
-    double value = *std::max_element(pixels.begin(), pixels.end());
-    QString prefix = "Slice max";
+    int u0 = hovering ? std::clamp(int(N * (mouse.x() - mapBox.left()) / mapBox.width()), 0, N - 1) : 20;
+    int v0 = hovering ? std::clamp(int(N * (mouse.y() - mapBox.top()) / mapBox.height()), 0, N - 1) : 20;
+    int selected = index(plane, slice, u0, v0);
     if (hovering) {
-        int u = std::clamp(int(N * (mouse.x() - mapBox.left()) / mapBox.width()), 0, N - 1);
-        int v = std::clamp(int(N * (mouse.y() - mapBox.top()) / mapBox.height()), 0, N - 1);
-        value = pixels[v * N + u];
-        prefix = "Voxel";
-        detail = axes.left(1) + " " + QString::number(5 * (u - 20)) + "   " + axes.right(1) + " " +
-                 QString::number((plane == XY ? -5 : 5) * (v - 20)) + "   " + normal + " " +
+        detail = axes.left(1) + " " + QString::number(5 * (u0 - 20)) + "   " + axes.right(1) + " " +
+                 QString::number((plane == XY ? -5 : 5) * (v0 - 20)) + "   " + normal + " " +
                  QString::number(5 * (slice - 20)) + " mm";
     }
-    shell(p, 962, final ? "Final dose" : "Water dose", detail,
-          data.transport() ? num(100 * value, 1) + "%" : "—", amber);
-    if (!data.transport()) {
+    QImage image(N, N, QImage::Format_RGB32);
+    for (int v = 0; v < N; v++)
+        for (int u = 0; u < N; u++) {
+            int i = index(plane, slice, u, v);
+            double &d = pixels[v * N + u];
+            if (overlay)
+                d = ct.air(i) ? 0 : d / ct.scale;
+            QColor c = hu         ? grayCt(ct.hu[i])
+                       : density  ? densityColor(ct.rho[i] / ct.densityMax)
+                       : material ? materialColor(ct.ids[i])
+                       : overlay  ? overlayColor(ct.hu[i], d)
+                                  : heat(d);
+            image.setPixel(u, v, c.rgb());
+        }
+    double value = hovering ? pixels[v0 * N + u0] : *std::max_element(pixels.begin(), pixels.end());
+    QString prefix = hovering ? "Voxel" : anatomical ? "Slice centre" : "Slice max";
+    QString title = hu             ? "CT numbers"
+                    : material     ? "Material"
+                    : density      ? "Mass density"
+                    : overlay      ? (final ? "CT + final dose" : "CT + dose")
+                    : final        ? "Final dose"
+                    : ct.present() ? "Dose to medium"
+                                   : "Water dose";
+    QString result = hu                                        ? num(ct.hu[selected], 0)
+                     : density                                 ? num(ct.rho[selected], 3)
+                     : material                                ? ct.material(selected)
+                     : !data.transport()                       ? "—"
+                     : overlay && hovering && ct.air(selected) ? "Air"
+                                                               : num(100 * value, 1) + "%";
+    shell(p, 962, title, detail, result, anatomical ? cyan : amber);
+    if (!data.transport() && !ct.present()) {
         label(p, {977, 326, 422, 34}, "Geometry preview", 24, ink, center, true);
         label(p, {977, 362, 422, 28}, "Run EGSnrc to populate the water grid.", 16, dim, center);
         return;
     }
-    label(p, {1240, 154, 150, 20}, prefix, 14, dim, right);
-    QImage image(N, N, QImage::Format_RGB32);
-    for (int v = 0; v < N; ++v)
-        for (int u = 0; u < N; ++u)
-            image.setPixel(u, v, heat(pixels[N * v + u]).rgb());
+    if (hu)
+        prefix += "  ·  HU";
+    if (density)
+        prefix += "  ·  g/cm³";
+    label(p, {1220, 154, 170, 20}, prefix, 14, dim, right);
     p.setRenderHint(QPainter::SmoothPixmapTransform, false);
     p.drawImage(mapBox, image);
+    if (overlay) {
+        // Thin voxel-edge outlines preserve insert boundaries under the colour map.
+        const double dx = mapBox.width() / N;
+        for (int v = 0; v < N; v++)
+            for (int u = 0; u < N; u++) {
+                auto id = ct.ids[index(plane, slice, u, v)];
+                double x = mapBox.left() + dx * u, y = mapBox.top() + dx * v;
+                QColor edge(240, 248, 255, 115);
+                if (u && ct.ids[index(plane, slice, u - 1, v)] != id)
+                    stroke(p, {x, y}, {x, y + dx}, edge, .85);
+                if (v && ct.ids[index(plane, slice, u, v - 1)] != id)
+                    stroke(p, {x, y}, {x + dx, y}, edge, .85);
+            }
+    }
     p.setPen(QPen(line, 1));
     p.setBrush(Qt::NoBrush);
     p.drawRect(mapBox);
@@ -276,11 +350,40 @@ inline void dose(QPainter &p, const Data &data, const State &s, Plane plane, int
         cross(p, 10, ink);
         p.restore();
     }
-    for (int i = 0; i < 296; ++i)
-        p.fillRect(QRectF(1040 + i, 537, 1.01, 10), heat(i / 295.));
-    label(p, {990, 530, 40, 24}, "0", 14, dim, right);
-    label(p, {1344, 530, 57, 24}, "100%", 14, dim);
-    label(p, {975, 555, 426, 25}, "Relative to the final 3D peak", 15, dim, center);
+    if (material) {
+        double step = 400. / ct.media.size();
+        for (int i = 0; i < ct.media.size(); i++) {
+            double x = 988 + i * step;
+            p.fillRect(QRectF(x, 531, step - 4, 8), materialColor(i + 1));
+            int pos = int(std::find(ct.ids.begin(), ct.ids.end(), i + 1) - ct.ids.begin());
+            label(p, {x, 539, step - 4, 24}, ct.material(pos), ct.media.size() > 6 ? 10 : 13, dim,
+                  center);
+        }
+    } else {
+        for (int i = 0; i < 296; i++) {
+            double f = i / 295.;
+            p.fillRect(QRectF(1040 + i, 533, 1.01, 10), hu        ? grayCt(-1000 + 2000 * f)
+                                                        : density ? densityColor(f)
+                                                        : overlay ? overlayColor(0, f)
+                                                                  : heat(f));
+        }
+        label(p, {976, 526, 54, 24}, hu ? "−1000" : "0", 14, dim, right);
+        label(p, {1344, 526, 57, 24}, hu ? "1000" : density ? num(ct.densityMax, 2) : "100%", 14, dim);
+    }
+    if (ct.present()) {
+        QString line = anatomical ? (material ? ""
+                                     : hu     ? "Mean CT number   /   HU"
+                                              : "Volume-averaged density   /   g/cm³")
+                       : overlay  ? "Final non-air peak   ·   air masked"
+                                  : "Final 3D peak   ·   includes air";
+        if (!material)
+            label(p, {971, 545, 434, 21}, line, 13, dim, center);
+        QString voxel = (hovering ? "Voxel" : "Centre") + QString("   ·   ") + num(ct.hu[selected], 0) +
+                        " HU   ·   " + num(ct.rho[selected], 4) + " g/cm³   ·   " +
+                        ct.material(selected);
+        label(p, {971, 565, 434, 25}, voxel, 14, ink, center);
+    } else
+        label(p, {975, 555, 426, 25}, "Relative to the final 3D peak", 15, dim, center);
 }
 
 inline void heading(QPainter &p, const Data &data, const State &s) {
@@ -293,7 +396,7 @@ inline void heading(QPainter &p, const Data &data, const State &s) {
     cross(p, 11, cyan);
     p.restore();
     label(p, {92, 16, 254, 40}, "Arc review", 30, ink, left, true);
-    label(p, {93, 53, 450, 25}, "Dosimetry Toolkit    /    v0.7.0", 15, dim);
+    label(p, {93, 53, 450, 25}, "Dosimetry Toolkit    /    v0.8.0", 15, dim);
     stroke(p, {383, 25}, {383, 75}, line);
     auto count = double(data.intervals.size()) * data.histories;
     label(p, {411, 19, 630, 30},
@@ -308,7 +411,12 @@ inline void heading(QPainter &p, const Data &data, const State &s) {
                          ? ("EGSnrc    /    " +
                             (count >= 1e6 ? num(count / 1e6, 2) + " M" : num(count, 0)) + " histories")
                          : "Geometry only";
-    label(p, {411, 50, 640, 27}, engine + "    /    Synthetic research model", 15, dim);
+    label(p, {411, 50, 640, 27},
+          engine + (data.ct.present() ? (data.ct.purpose == "synthetic-example"
+                                             ? "    /    Synthetic CT calibration"
+                                             : "    /    Local CT   ·   synthetic head")
+                                      : "    /    Synthetic research model"),
+          15, dim);
     bool end = s.time >= 24;
     QColor mark = end ? blue : s.beam_on ? cyan : amber;
     box(p, {1076, 24, 153, 48}, QColor(mark.red(), mark.green(), mark.blue(), 20), 24);
@@ -357,7 +465,7 @@ inline void timeline(QPainter &p, const Data &data, const State &s, int frame) {
     stroke(p, {x, 672}, {x, 712}, ink, 2);
     dot(p, {x, 711}, 7, cyan);
     dot(p, {x, 711}, 3, ink);
-    if (data.transport()) {
+    if (data.transport() || data.ct.present()) {
         label(p, {625, 755, 94, 38}, "Plane", 15, dim, right);
         label(p, {820, 755, 82, 38}, "Slice", 15, dim, right);
     }

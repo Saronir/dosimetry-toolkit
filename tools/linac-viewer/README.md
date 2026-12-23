@@ -1,4 +1,8 @@
-# Linac viewer v0.3
+# Linac viewer v0.4
+
+## CT overlay
+
+Run `bash run-ct.sh view` from the toolkit root. The layer selector switches between mean HU, density, material, dose overlay and unmasked dose. Scroll on the map to select another physical slice. Hover to inspect voxel values. The [CT guide](../../simulations/ct/README.md) explains the fixed axes and the distinct peak references.
 
 ## Synthetic rotating arc
 

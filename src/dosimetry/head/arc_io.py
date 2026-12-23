@@ -1,4 +1,4 @@
-"""Run, resume and audit fixed-room water scores for the synthetic arc viewer."""
+"""Run, resume and audit fixed-room water and CT scores for the synthetic arc viewer."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import numpy as np
 
 from .analysis import read_case
 from .arc import N, Spec, description, job_input, playback
+from .ct import CT_ARC, PHANTOM, REPORT, VOXELS, copy_phantom, verify_phantom
 from .motion_mc import combine, verify_score, write_score
 from .study_io import engine_id
 from .transport import digest, executable, run_field, write_json
@@ -28,12 +29,14 @@ def folder(root, job):
     return root / f"step-{job['step']:03d}"
 
 
-def score(root, spec, job):
-    m, deck = job_input(spec, job)
+def score(root, spec, job, phantom=None):
+    m, deck = job_input(spec, job, phantom)
     path = folder(root, job)
     if (path / "model.egsinp").read_text() != deck:
         raise ValueError(f"Wrong deck for {path.name}")
-    grid, record = read_case(m, root, "open", folder=path, gantry=job["gantry_deg"])
+    grid, record = read_case(
+        m, root, "open", folder=path, gantry=job["gantry_deg"], phantom=phantom
+    )
     if (
         record["ranmar"] != job["ranmar"]
         or record["histories"] != spec.histories
@@ -44,14 +47,14 @@ def score(root, spec, job):
     return grid
 
 
-def _step(root, spec, job, app):
+def _step(root, spec, job, app, phantom):
     dest = folder(root, job)
     if dest.exists():
-        score(root, spec, job)
+        score(root, spec, job, phantom)
         return "reused"
     # Only completed jobs are visible to --resume. Keep an unsuccessful log for diagnosis.
     tmp = Path(tempfile.mkdtemp(dir=root, prefix="." + dest.name + "-"))
-    m, deck = job_input(spec, job)
+    m, deck = job_input(spec, job, phantom)
     (tmp / "model.egsinp").write_text(deck)
     if app:
         run_field(
@@ -64,6 +67,7 @@ def _step(root, spec, job, app):
             folder=tmp,
             seed_pair=job["ranmar"],
             gantry=job["gantry_deg"],
+            phantom=phantom,
         )
     tmp.rename(dest)
     return "scored" if app else "prepared"
@@ -110,7 +114,7 @@ def _combine(root, spec, meta, *, verify):
     # Stream native files one volume at a time. Keep the compact increments on disk.
     def scores():
         for job in jobs:
-            yield job["weight"], score(root, spec, job)
+            yield job["weight"], score(root, spec, job, meta.get("phantom"))
 
     grid = combine(scores())
     peak = float(grid.dose.max())
@@ -164,7 +168,14 @@ def verify_arc(root, *, display_only=False):
     mode = meta["mode"]
     if mode not in ("geometry", "transport") or meta["clinical_use"] is not False:
         raise ValueError("Unsupported arc mode")
-    expected = description(spec, mode)
+    phantom = meta.get("phantom")
+    if meta["schema"] == CT_ARC:
+        if phantom is None:
+            raise ValueError("Missing phantom binding")
+        verify_phantom(root, phantom)
+    elif "phantom" in meta or any((root / f).exists() for f in (REPORT, PHANTOM, VOXELS)):
+        raise ValueError("Water run cannot include a CT phantom")
+    expected = description(spec, mode, phantom)
     if any(meta[k] != v for k, v in expected.items()):
         raise ValueError("Arc description or interval schedule does not match")
     _playback(root, spec, meta, verify=True)
@@ -185,7 +196,7 @@ def verify_arc(root, *, display_only=False):
             read_layers(root, meta)
         return meta
     design = read(root / "design.json")
-    if design != dict(spec=asdict(spec), engine=meta.get("engine")):
+    if design != _design(spec, meta.get("engine"), phantom):
         raise ValueError("Inconsistent engine or arc design")
     if set(root.glob("step-*")) != {folder(root, j) for j in meta["jobs"]}:
         raise ValueError("Incorrect set of step folders")
@@ -196,13 +207,20 @@ def verify_arc(root, *, display_only=False):
             d = folder(root, j)
             if (
                 set(d.iterdir()) != {d / "model.egsinp"}
-                or (d / "model.egsinp").read_text() != job_input(spec, j)[1]
+                or (d / "model.egsinp").read_text() != job_input(spec, j, phantom)[1]
             ):
                 raise ValueError("Wrong preview deck or unexpected score")
     return meta
 
 
-def execute(root, spec=None, *, run=False, resume=False, workers=1):
+def _design(spec, engine, phantom):
+    obj = dict(spec=asdict(spec), engine=engine)
+    if phantom is not None:
+        obj["phantom"] = phantom
+    return obj
+
+
+def execute(root, spec=None, *, run=False, resume=False, workers=1, phantom_dir=None):
     if resume and not run:
         raise ValueError("Resume requires --run")
     if type(workers) is not int or not 1 <= workers <= 16:
@@ -214,20 +232,30 @@ def execute(root, spec=None, *, run=False, resume=False, workers=1):
         saved = read(design)
         if saved["engine"] != engine or (spec is not None and asdict(spec) != saved["spec"]):
             raise ValueError("Resume requires the same transport design, executable and PEGS data")
+        if phantom_dir is not None:
+            raise ValueError("Resume uses the saved phantom. Omit --phantom")
+        phantom = saved.get("phantom")
+        if phantom is not None:
+            verify_phantom(root, phantom)
+        elif any((root / f).exists() for f in (REPORT, PHANTOM, VOXELS)):
+            raise ValueError("Unexpected phantom files for a water run")
         spec = Spec(**saved["spec"])
         if (root / "arc.json").exists():
             return verify_arc(root)
     else:
         spec = spec or Spec()
+        if phantom_dir is not None:
+            verify_phantom(phantom_dir)
         root.mkdir(parents=True, exist_ok=False)
-        write_json(design, dict(spec=asdict(spec), engine=engine))
-    meta = description(spec, "transport" if run else "geometry")
+        phantom = None if phantom_dir is None else copy_phantom(phantom_dir, root)
+        write_json(design, _design(spec, engine, phantom))
+    meta = description(spec, "transport" if run else "geometry", phantom)
     jobs = meta["jobs"]
     app = executable()[0] if run else None
     if set(root.glob("step-*")) - {folder(root, j) for j in jobs}:
         raise ValueError("Unexpected step folder")
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(_step, root, spec, j, app): j for j in jobs}
+        futures = {pool.submit(_step, root, spec, j, app, phantom): j for j in jobs}
         try:
             for i, future in enumerate(as_completed(futures), 1):
                 print(
@@ -238,6 +266,8 @@ def execute(root, spec=None, *, run=False, resume=False, workers=1):
             for task in futures:
                 task.cancel()
             raise
+    if phantom is not None:
+        verify_phantom(root, phantom)
     _playback(root, spec, meta, verify=False)
     if run:
         if engine_id() != engine:

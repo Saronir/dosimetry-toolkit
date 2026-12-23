@@ -26,12 +26,13 @@ def main(argv=None):
     p.add_argument("--snapshot", type=Path, help="Write a new PNG at a single frame and exit")
     p.add_argument("--seconds", type=float, help="Initial arc time in seconds")
     p.add_argument("--frames", type=Path, help="Export 25 Hz arc PNGs into a new directory")
+    p.add_argument("--layer", choices=["overlay","hu","density","material","dose"], help="Arc display layer")
     p.add_argument("--plane", choices=["XZ", "XY", "YZ"], help="Arc dose plane")
     p.add_argument("--slice", type=int, help="Arc slice index relative to centre, -20 to +20")
     p.add_argument("--final-dose", action="store_true", help="Show the final arc dose")
     p.add_argument("--viewer", type=Path, help="Existing binary, skips CMake")
     args, remaining = p.parse_known_args(argv)
-    if not args.arc and (args.frames or args.plane or args.seconds is not None or args.slice is not None or args.final_dose):
+    if not args.arc and (args.layer or args.frames or args.plane or args.seconds is not None or args.slice is not None or args.final_dose):
         p.error("Arc viewing options require --arc")
     if (args.demo or args.motion or args.arc) and remaining:
         p.error("Synthetic playback cannot be combined with other inputs")
@@ -56,7 +57,7 @@ def main(argv=None):
                 if arc.name != "arc.json" or not arc.is_file():
                     p.error(f"Expected a saved arc.json at {arc}")
                 cmd = [binary, arc]
-                for key in ("seconds", "plane", "slice", "frames"):
+                for key in ("seconds", "plane", "slice", "frames","layer"):
                     value = getattr(args, key)
                     if value is not None:
                         cmd.extend(["--" + key, str(value)])

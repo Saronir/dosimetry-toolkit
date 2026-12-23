@@ -1,0 +1,15 @@
+{
+  "schema": "dosimetry.ct_inserts.v1",
+  "purpose": "synthetic-example",
+  "min_density_g_cm3": [0, 0.03, 0.75, 1.025, 1.25],
+  "media": ["AIR700ICRU", "LUNG700ICRU", "H2O700ICRU", "ICRUTISSUE700ICRU", "ICRPBONE700ICRU"],
+  "inserts": [
+    {"centre_lps_mm": [4, 39, 25], "radius_mm": 7, "mass_density_g_cm3": 0.0012048},
+    {"centre_lps_mm": [-21, -14, 25], "radius_mm": 10, "mass_density_g_cm3": 0.26},
+    {"centre_lps_mm": [66, -41, 25], "radius_mm": 6, "mass_density_g_cm3": 0.50},
+    {"centre_lps_mm": [12, -8, 25], "radius_mm": 8, "mass_density_g_cm3": 1.0},
+    {"centre_lps_mm": [18, -52, 25], "radius_mm": 8, "mass_density_g_cm3": 1.05},
+    {"centre_lps_mm": [-40, 29, 25], "radius_mm": 5, "mass_density_g_cm3": 1.4214285714285715},
+    {"centre_lps_mm": [40, 3, 25], "radius_mm": 9, "mass_density_g_cm3": 1.85}
+  ]
+}

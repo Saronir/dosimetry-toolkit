@@ -56,7 +56,7 @@ def executable():
     return str(Path(app).absolute()), pegs
 
 
-def check_log(log, name, histories, seeds, sad_mm):
+def check_log(log, name, histories, seeds, sad_mm, *, phantom=None):
     """Do not treat status zero or file creation by itself as a completed job."""
     if re.search(
         r"(?im)fatal|segmentation fault|\bwarning\s*:|\berror\s*:|too many iterations|"
@@ -64,16 +64,22 @@ def check_log(log, name, histories, seeds, sad_mm):
         log,
     ):
         raise ValueError("Engine reported a warning or failure. Inspect engine.log")
+    target = "water" if phantom is None else "phantom"
+    if phantom is not None:
+        loaded = re.findall(r"(?m)^Using medium (\S+) as mednum \d+", log)
+        if loaded != phantom["media"] or "failed reading" in log.lower():
+            raise ValueError("EGSnrc did not load the expected phantom media or densities")
     finish = re.search(r"finishSimulation\(egs_app\)\s+([+-]?\d+)", log)
     if (
         not finish
         or int(finish[1]) != 0
         or "Finished simulation" not in log
-        or "Writing dose data for water" not in log
+        or f"Writing dose data for {target}" not in log
         or f"synthetic_{name}.3ddose" not in log
     ):
         raise ValueError("Incomplete egs_app run or wrong scoring object")
-    for medium in ("H2O700ICRU", "AIR700ICRU", "W700ICRU"):
+    required = ["H2O700ICRU"] if phantom is None else phantom["media"]
+    for medium in (*required, "AIR700ICRU", "W700ICRU"):
         if not re.search(rf"(?m)^\s*\d+\s+{medium}\s+AE=", log):
             raise ValueError(f"Missing expected medium {medium}")
     rng = re.search(r"initial seeds\s*=\s*(\d+)\s+(\d+)", log)
@@ -98,18 +104,22 @@ def checked_grid(m, path, *, centered=False):
         if coord.shape != edges.shape or not np.allclose(coord * 10, edges, atol=0.001, rtol=6e-6):
             raise ValueError("Scoring grid differs from water geometry")
     if not np.any(grid.dose > 0):
-        raise ValueError("No water energy deposition recorded. Increase histories and inspect the log.")
+        raise ValueError(
+            "No water energy deposition recorded. Increase histories and inspect the log."
+        )
     return grid
 
 
-def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None, gantry=None):
+def run_field(
+    m, out, name, histories, seed, app, *, folder=None, seed_pair=None, gantry=None, phantom=None
+):
     folder = Path(out) / name if folder is None else Path(folder)
     src = folder / "model.egsinp"
     scorer = "synthetic_" + name
     dose = folder / (scorer + ".3ddose")
     log = folder / "engine.log"
     seeds = seeds_for(name, seed) if seed_pair is None else seed_pair
-    if src.read_text() != render(m, name, histories, seeds, gantry=gantry):
+    if src.read_text() != render(m, name, histories, seeds, gantry=gantry, phantom=phantom):
         raise ValueError("Staged model differs from the requested simulation")
     if dose.exists() or log.exists():
         raise FileExistsError("Use a fresh directory to avoid confusing old and new simulations")
@@ -120,6 +130,11 @@ def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None
         work = Path(home) / "egs_app"
         work.mkdir()
         shutil.copyfile(src, work / src.name)
+        if phantom is not None:
+            staged = Path(home) / "phantom.egsphant"
+            shutil.copyfile(Path(out) / "phantom.egsphant", staged)
+            if digest(staged) != phantom["egsphant_sha256"]:
+                raise ValueError("Staged phantom differs from the requested arc")
         env = dict(os.environ, EGS_HOME=home + os.sep)
         with log.open("xb") as f:
             finished = subprocess.run(
@@ -132,7 +147,14 @@ def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None
         if finished.returncode:
             raise RuntimeError(f"egs_app exited {finished.returncode}. See {log}")
         try:
-            fluence = check_log(log.read_text(errors="replace"), name, histories, seeds, m["sad_mm"])
+            fluence = check_log(
+                log.read_text(errors="replace"),
+                name,
+                histories,
+                seeds,
+                m["sad_mm"],
+                phantom=phantom,
+            )
             grid = checked_grid(m, work / dose.name, centered=gantry is not None)
         except (OSError, ValueError) as exc:
             raise RuntimeError(f"{name} score rejected. {exc} See {log}") from exc
@@ -148,6 +170,8 @@ def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None
         dose_file=dose.name,
         nonzero_voxels=int(np.count_nonzero(grid.dose)),
     )
+    if phantom is not None:
+        record["phantom_sha256"] = phantom["egsphant_sha256"]
     write_json(folder / "run.json", record)
     return record
 
@@ -172,5 +196,8 @@ def run_all(m, out, names, histories, seed, workers):
             jobs[pool.submit(run_field, m, out, name, histories, seed, app)] = name
         for future in as_completed(jobs):
             record = future.result()
-            print(f"{record['field']:8}  {histories:,} histories  {record['wall_s']:.2f} s", flush=True)
+            print(
+                f"{record['field']:8}  {histories:,} histories  {record['wall_s']:.2f} s",
+                flush=True,
+            )
     return {jobs[job]: job.result() for job in jobs}

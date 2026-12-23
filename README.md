@@ -1,4 +1,24 @@
-# Dosimetry Toolkit v0.7.0
+# Dosimetry Toolkit v0.8.0
+
+## CT voxel phantoms
+
+Open a synthetic CT phantom with accumulated EGSnrc dose in the rotating linac viewer. The demo uses the v0.7 synthetic head and the same delivery as the water control. The [CT guide](simulations/ct/README.md) covers DICOM intake, fitting a mass-density curve from known inserts, material assignment, checks and limitations. The bundled calibration is illustrative and the head remains uncommissioned.
+
+```bash
+bash run-ct.sh view
+```
+
+![CT and dose in the arc viewer](simulations/ct/preview.png)
+
+To recreate the synthetic DICOM series and measure the reference inserts, run the following in a Python 3.10+ environment. Viewers build on demand with CMake, a C++20 compiler, Qt Widgets and libxml2.
+
+```bash
+python -m pip install -e '.[ct]'
+bash run-ct.sh make-demo
+bash run-ct.sh compare
+```
+
+Use `bash run-arc.sh view` to open the original water control. Keep local scan-derived outputs private.
 
 ## Rotating linac and water dose
 

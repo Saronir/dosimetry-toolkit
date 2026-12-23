@@ -1,0 +1,36 @@
+{
+  "schema": "dosimetry.ct_mass_density.v1",
+  "purpose": "synthetic-example",
+  "hu": [
+    -1000.0,
+    -740.0,
+    -500.0,
+    0.0,
+    60.0,
+    450.0,
+    900.0
+  ],
+  "mass_density_g_cm3": [
+    0.0012048,
+    0.26,
+    0.5,
+    1.0,
+    1.05,
+    1.4214285714285715,
+    1.85
+  ],
+  "media": [
+    "AIR700ICRU",
+    "LUNG700ICRU",
+    "H2O700ICRU",
+    "ICRUTISSUE700ICRU",
+    "ICRPBONE700ICRU"
+  ],
+  "min_density_g_cm3": [
+    0,
+    0.03,
+    0.75,
+    1.025,
+    1.25
+  ]
+}
