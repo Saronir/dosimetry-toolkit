@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(LinacViewer VERSION 0.2.0 LANGUAGES C CXX)
+project(LinacViewer VERSION 0.3.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -41,6 +41,11 @@ if(LINAC_BUILD_GUI)
     add_test(NAME viewer_smoke COMMAND ${CMAKE_COMMAND}
       -DVIEWER=$<TARGET_FILE:linac-viewer> -DXML=${CMAKE_CURRENT_SOURCE_DIR}/config/generic.xml
       -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/snapshot.cmake)
-    set_tests_properties(viewer_smoke PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    add_executable(linac-arc-tests tests/test_arc.cpp)
+    target_include_directories(linac-arc-tests PRIVATE src)
+    target_link_libraries(linac-arc-tests PRIVATE linac_core Qt${QT_VERSION_MAJOR}::Widgets)
+    add_test(NAME arc_review COMMAND linac-arc-tests
+      "${CMAKE_CURRENT_SOURCE_DIR}/../../simulations/arc/demo/arc.json")
+    set_tests_properties(viewer_smoke arc_review PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=1")
   endif()
 endif()

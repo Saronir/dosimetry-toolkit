@@ -13,7 +13,7 @@ from .model import load_model
 from .transport import check_log, checked_grid, digest, write_json
 
 
-def read_case(m, out, name, *, folder=None):
+def read_case(m, out, name, *, folder=None, gantry=None):
     folder = Path(out) / name if folder is None else Path(folder)
     run = json.loads((folder / "run.json").read_text())
     deck = folder / "model.egsinp"
@@ -23,7 +23,7 @@ def read_case(m, out, name, *, folder=None):
         or run["dose_file"] != dose.name
         or run["dose_sha256"] != digest(dose)
         or run["deck_sha256"] != digest(deck)
-        or render(m, name, run["histories"], run["ranmar"]) != deck.read_text()
+        or render(m, name, run["histories"], run["ranmar"], gantry=gantry) != deck.read_text()
     ):
         raise ValueError(f"{name} input or score differs from the original run")
     check_log(
@@ -33,7 +33,7 @@ def read_case(m, out, name, *, folder=None):
         run["ranmar"],
         m["sad_mm"],
     )
-    return checked_grid(m, dose), run
+    return checked_grid(m, dose, centered=gantry is not None), run
 
 
 def _correlation(a, b):

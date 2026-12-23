@@ -1,4 +1,4 @@
-"""Generate stand-alone egs_app input. EGSnrc coordinates are in cm, water starts at z=0."""
+"""Generate stand-alone egs_app input. EGSnrc coordinates are in cm, water is fixed in the room."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import re
 from textwrap import indent
 
 from .model import grid_mm, validate
+from .room import rotation
 
 AIR = "AIR700ICRU"
 WATER = "H2O700ICRU"
@@ -46,13 +47,24 @@ def planes(name, axis, positions, sad, ssd):
     return geo(name, "iplanes", "axis = " + nums([0, 0, -ssd / 10, *axis, 0]), "angles = " + nums(angles))
 
 
-def geometry(m, name):
+def _placement(gantry, collimator=0):
+    matrix = rotation(gantry, collimator)
+    if (matrix == ((1, 0, 0), (0, 1, 0), (0, 0, 1))).all():
+        return None
+    # EGS_RotationMatrix uses Rx(alpha) Ry(beta) Rz(gamma) with passive
+    # signs. Native radians avoid rounding a nine-entry matrix in the deck.
+    beta = math.radians(math.remainder(gantry, 360))
+    gamma = -math.radians(math.remainder(collimator, 360))
+    return block("transformation", f"rotation = 0 {beta:.17g} {gamma:.17g}")
+
+
+def geometry(m, name, *, gantry=None):
     f, p = m["fields"][name], m["primary"]
     sad, ssd = m["sad_mm"], m["water"]["ssd_mm"]
-    angle = math.radians(f["collimator_deg"])
+    angle = math.radians(f["collimator_deg"]) if gantry is None else 0.0
     c, s = math.cos(angle), math.sin(angle)
     ax, ay = (s, -c), (c, s)
-    x, y, z = grid_mm(m)
+    x, y, z = grid_mm(m, centered=gantry is not None)
     h = m["block_half_width_mm"]
     world = (
         max(
@@ -64,8 +76,15 @@ def geometry(m, name):
         )
         + 20
     )
+    zlim = [-ssd - 20, z[-1] + 20]
+    if gantry is not None:
+        # The source and every material body must remain inside the air envelope.
+        if ssd != sad or math.hypot(x[-1], max(abs(z))) >= sad - m["mlc_z_mm"][1]:
+            raise ValueError("Arc requires a centred phantom clear of the rotating head")
+        world = sad + max(h * 2, p["outer_radius_mm"])
+        zlim = [-world, world]
     g = [
-        xyz("air_world", [-world, world], [-world, world], [-ssd - 20, z[-1] + 20], AIR),
+        xyz("air_world", [-world, world], [-world, world], zlim, AIR),
         xyz("water", x, y, z, WATER),
     ]
     front, back = p["z_mm"]
@@ -121,18 +140,26 @@ def geometry(m, name):
         slab("mlc", "tips rows", openings)
     else:
         g.append(xyz("mlc", [-h, h], [-h, h], [v - ssd for v in m["mlc_z_mm"]], W))
+    placed = ["water"]
+    for part in ("primary", "y_jaw", "x_jaw", "mlc"):
+        c = 0 if part == "primary" else f["collimator_deg"]
+        move = _placement(gantry, c) if gantry is not None else None
+        if move is not None:
+            g.append(geo("room_" + part, "gtransformed", "my geometry = " + part, move))
+            part = "room_" + part
+        placed.append(part)
     g.append(
         geo(
             "linac",
             "genvelope",
             "base geometry = air_world",
-            "inscribed geometries = water primary y_jaw x_jaw mlc",
+            "inscribed geometries = " + " ".join(placed),
         )
     )
     return block("geometry definition", *g, "simulation geometry = linac")
 
 
-def source(m):
+def source(m, *, gantry=None):
     s = m["source"]
     sad, ssd = m["sad_mm"] / 10, m["water"]["ssd_mm"] / 10
     width = s["target_half_width_mm"] / 10
@@ -168,10 +195,20 @@ def source(m):
         target,
         spectrum,
     )
+    placement = _placement(gantry) if gantry is not None else None
+    if placement is not None:
+        placed = block(
+            "source",
+            "name = rotating_source",
+            "library = egs_transformed_source",
+            "source name = photons",
+            placement,
+        )
+        return block("source definition", beam, placed, "simulation source = rotating_source")
     return block("source definition", beam, "simulation source = photons")
 
 
-def render(m, name, histories, seeds, scorer=None):
+def render(m, name, histories, seeds, scorer=None, *, gantry=None):
     validate(m)
     if name not in m["fields"]:
         raise ValueError("Unknown test field")
@@ -201,8 +238,8 @@ def render(m, name, histories, seeds, scorer=None):
                 f"# SYNTHETIC {name} | software tests only | egs_app -p 700icru | cm, MeV",
                 block("run control", f"ncase = {histories}", "nbatch = 10"),
                 block("rng definition", "type = ranmar", f"initial seeds = {seeds[0]} {seeds[1]}"),
-                geometry(m, name),
-                source(m),
+                geometry(m, name, gantry=gantry),
+                source(m, gantry=gantry),
                 block("ausgab object definition", detector),
                 block(
                     "MC transport parameter",

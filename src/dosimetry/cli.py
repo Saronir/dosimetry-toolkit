@@ -140,6 +140,8 @@ def main():
     register_motion(sub)
     from .head.study_cli import register_study
     register_study(sub)
+    from .head.arc_cli import register_arc
+    register_arc(sub)
     a=p.parse_args()
     if a.command not in ("analyze", "synthetic"):
         a.func(a)

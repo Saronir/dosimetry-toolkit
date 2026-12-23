@@ -1,4 +1,10 @@
-# Linac viewer v0.2
+# Linac viewer v0.3
+
+## Synthetic rotating arc
+
+From the toolkit root, run `bash run-arc.sh view` to open the bundled EGSnrc arc. Select a different bundle with **Open arc** or pass the path to `arc.json` directly to the viewer. This workspace synchronizes the rotating head, signed leaf positions and relative water dose. It runs in Qt Widgets without VTK. See the [arc guide](../../simulations/arc/README.md) for keyboard controls, data layout, dose accumulation and verification.
+
+## Delivery review
 
 The default Qt application displays the beam’s-eye aperture, recorded and expected log states, a planned outline when available, and cumulative MU-weighted opening. The optional VTK build adds the schematic head and a separate dose view. All geometry is for offline research. The displayed opening and cumulative map do not estimate dose.
 

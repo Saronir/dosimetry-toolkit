@@ -1,4 +1,5 @@
 #include "review.hpp"
+#include "arc_view.hpp"
 #ifdef LINAC_WITH_VTK
 #include "scenes.hpp"
 #endif
@@ -182,11 +183,15 @@ class Window : public QMainWindow {
     void openFile() {
         stop();
         auto file = QFileDialog::getOpenFileName(
-            this, "Open playback", "", "Playback session or CSV (session.json *.csv);;All files (*)");
+            this, "Open playback", "", "Playback session, arc or CSV (session.json arc.json *.csv);;All files (*)");
         if (file.isEmpty())
             return;
         try {
-            if (file.endsWith(".json", Qt::CaseInsensitive))
+            if (QFileInfo(file).fileName() == "arc.json") {
+                auto *arcWindow = new arc::Window(file);
+                arcWindow->setAttribute(Qt::WA_DeleteOnClose);
+                arcWindow->show();
+            } else if (file.endsWith(".json", Qt::CaseInsensitive))
                 openSession(file);
             else
                 single(beam.machine, load_delivery(file.toStdString(), beam.machine), "Standalone CSV");
@@ -374,7 +379,7 @@ int main(int argc, char **argv) {
     QApplication app(argc, argv);
     QCommandLineParser p;
     p.addHelpOption();
-    p.addPositionalArgument("input", "session.json or machine.xml [delivery.csv]", "[input] [csv]");
+    p.addPositionalArgument("input", "arc.json, session.json, or machine.xml [delivery.csv]", "[input] [csv]");
     p.addOption({"snapshot", "Save a PNG of the selected frame, then exit", "path"});
     p.addOption({"frame", "Zero-based snapshot", "index", "0"});
     p.addOption({"beam", "Beam number in a session", "number", "0"});
@@ -382,10 +387,15 @@ int main(int argc, char **argv) {
     p.addOption({"plan-overlay", "Overlay plan at normalized expected MU"});
     p.addOption({"rp-angles", "Show the static RP collimator and couch"});
     p.addOption({"rotate", "Display in gantry frame"});
+    arc::options(p);
     p.process(app);
     try {
-        Window w;
         auto args = p.positionalArguments();
+        if (args.size() == 1 && QFileInfo(args[0]).fileName() == "arc.json")
+            return arc::run(app, p, args[0]);
+        for (QString name : {"plane", "slice", "seconds", "final-dose", "frames"})
+            check(!p.isSet(name), "This option requires an arc.json bundle");
+        Window w;
         bool ok = false;
         int beam = p.value("beam").toInt(&ok);
         check(ok && beam >= 0, "Invalid beam number");

@@ -1,4 +1,24 @@
-# Dosimetry toolkit v0.6.1
+# Dosimetry Toolkit v0.7.0
+
+## Rotating linac and water dose
+
+Run the [synthetic arc demo](simulations/arc/README.md) with the included EGSnrc scores. The Qt viewer links gantry motion, the beam’s-eye MLC aperture and three orthogonal water dose planes. It also supports geometry-only previews. The head and dose are synthetic research examples with no clinical calibration.
+
+![Rotating head, dynamic MLC and cumulative water dose at 16 seconds](simulations/arc/preview.png)
+
+From the extracted source directory, launch the demo and press **Space**. The first launch needs Python 3.10+, CMake, a C++20 compiler, Qt Widgets and libxml2 development headers. On Ubuntu, install missing build dependencies with `sudo apt install build-essential cmake libxml2-dev qtbase5-dev`. The included delivery plays without a local EGSnrc installation.
+
+```bash
+bash run-arc.sh view
+```
+
+With EGSnrc sourced, run and check a new experiment. The [arc guide](simulations/arc/README.md) covers controls, sign conventions, custom sweeps, verification, restart and frame export.
+
+```bash
+WORKERS=6 bash run-arc.sh run
+bash run-arc.sh check
+bash run-arc.sh view results/arc
+```
 
 ## Moving MLC convergence
 

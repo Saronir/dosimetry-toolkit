@@ -150,10 +150,13 @@ def load_model(path=None):
     return validate(default_model() if path is None else json.loads(Path(path).read_text()))
 
 
-def grid_mm(m):
+def grid_mm(m, *, centered=False):
     w = m["water"]
     x = (np.arange(w["nxy"] + 1) - w["nxy"] / 2) * w["pitch_mm"]
-    return x, x.copy(), np.arange(w["nz"] + 1) * w["dz_mm"]
+    z = np.arange(w["nz"] + 1) * w["dz_mm"]
+    if centered:
+        z = z - z[-1] / 2
+    return x, x.copy(), z
 
 
 def rectangles(m, name):

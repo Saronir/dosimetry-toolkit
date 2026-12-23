@@ -60,7 +60,7 @@ def check_log(log, name, histories, seeds, sad_mm):
     """Do not treat status zero or file creation by itself as a completed job."""
     if re.search(
         r"(?im)fatal|segmentation fault|\bwarning\s*:|\berror\s*:|too many iterations|"
-        r"negative step|geometry error|stack overflow|failed to",
+        r"negative step|geometry error|stack overflow|failed to|is not a rotation",
         log,
     ):
         raise ValueError("Engine reported a warning or failure. Inspect engine.log")
@@ -92,9 +92,9 @@ def check_log(log, name, histories, seeds, sad_mm):
     return fluence
 
 
-def checked_grid(m, path):
+def checked_grid(m, path, *, centered=False):
     grid = read_3ddose(path)
-    for coord, edges in zip((grid.x, grid.y, grid.z), grid_mm(m)):
+    for coord, edges in zip((grid.x, grid.y, grid.z), grid_mm(m, centered=centered)):
         if coord.shape != edges.shape or not np.allclose(coord * 10, edges, atol=0.001, rtol=6e-6):
             raise ValueError("Scoring grid differs from water geometry")
     if not np.any(grid.dose > 0):
@@ -102,14 +102,14 @@ def checked_grid(m, path):
     return grid
 
 
-def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None):
+def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None, gantry=None):
     folder = Path(out) / name if folder is None else Path(folder)
     src = folder / "model.egsinp"
     scorer = "synthetic_" + name
     dose = folder / (scorer + ".3ddose")
     log = folder / "engine.log"
     seeds = seeds_for(name, seed) if seed_pair is None else seed_pair
-    if src.read_text() != render(m, name, histories, seeds):
+    if src.read_text() != render(m, name, histories, seeds, gantry=gantry):
         raise ValueError("Staged model differs from the requested simulation")
     if dose.exists() or log.exists():
         raise FileExistsError("Use a fresh directory to avoid confusing old and new simulations")
@@ -133,7 +133,7 @@ def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None
             raise RuntimeError(f"egs_app exited {finished.returncode}. See {log}")
         try:
             fluence = check_log(log.read_text(errors="replace"), name, histories, seeds, m["sad_mm"])
-            grid = checked_grid(m, work / dose.name)
+            grid = checked_grid(m, work / dose.name, centered=gantry is not None)
         except (OSError, ValueError) as exc:
             raise RuntimeError(f"{name} score rejected. {exc} See {log}") from exc
         shutil.copyfile(work / dose.name, dose)

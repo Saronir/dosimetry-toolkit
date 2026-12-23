@@ -1,4 +1,21 @@
-# Verification of toolkit v0.6.1
+# Verification of toolkit v0.7.0
+
+## Synthetic rotating head
+
+The [reference arc](simulations/arc/README.md) completed all 44 active steps with 17.6 million total histories. The final decks use native EGS++ angle input. An earlier matrix representation lost precision through text formatting and triggered an EGSnrc rotation warning. The checker now rejects that diagnostic. All distributed results were rerun with native angles and verified from the extracted archive.
+
+In a separate offset-aperture test with 60,000 histories per position, the centroid at zero angles was +18.39 mm on X. With gantry at 90° the corresponding component was +18.91 mm on Z. With only the collimator at 90° it was +18.97 mm on Y. The regression tests check all four cardinal gantry positions, beam holds, reverse sweeps, restart, tampering, normalization and independent uncertainty propagation.
+
+The Python suite with native EGSnrc enabled passed 175 tests plus 42 subtests. All three CTest targets passed in a Qt 5 offscreen build. The arc test checks orthogonal slice intersections, fractional MU weighting, playback controls, and unchanged dose pixels at 8, 9 and 10 seconds with moving hardware. These are software tests on synthetic input.
+
+```bash
+DOSIMETRY_TEST_EGS=1 python -m pytest -q
+cmake -S tools/linac-viewer -B tools/linac-viewer/build -DCMAKE_BUILD_TYPE=Release
+cmake --build tools/linac-viewer/build --parallel 2
+ctest --test-dir tools/linac-viewer/build --output-on-failure
+```
+
+## Verification of toolkit v0.6.1
 
 The [convergence study](simulations/motion/study/README.md) includes the results and exact definitions. A full run using all three patterns completed 45 deliveries and 987 native egs_app states. The extracted archive was verified by regenerating the input decks, rereading the individual 3ddose files, independently recombining them and comparing the tables. The packaged results include three independent runs per condition. There is no machine or clinical validation.
 
