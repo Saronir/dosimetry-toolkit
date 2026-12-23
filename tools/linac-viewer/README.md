@@ -14,6 +14,16 @@ python tools/linac-viewer/review.py --demo
 
 For a saved image without an interactive window use `python tools/linac-viewer/review.py --demo --snapshot demo.png`. The output name must be unused. Pass `--viewer path/to/linac-viewer` to use an existing build.
 
+## Inspect a fixed-gantry MLC pattern
+
+From the toolkit root, use `bash run-mlc-study.sh view bands` or one of these commands. The same synthetic input generator drives the [convergence study](../../simulations/motion/study/README.md). Playback works without EGSnrc, DICOM or a delivery log. Snapshots start halfway through the selected trajectory. The viewer displays the geometric trajectory, independent of the number of transport positions.
+
+```bash
+python tools/linac-viewer/review.py --motion sweep
+python tools/linac-viewer/review.py --motion bands --snapshot bands.png
+python tools/linac-viewer/review.py --motion picket
+```
+
 ## Keep a playback session
 
 Use the original plan and the directory containing the full reconstruction summary **and** mapped arrays. A proxy alone cannot recover the complete trajectories. Choose a new directory for each export. The same adapter accepts a log manifest, a single parser NPZ, or one supported VOSTL binary. See `python tools/rtplan/export_viewer.py --help` for these input modes.

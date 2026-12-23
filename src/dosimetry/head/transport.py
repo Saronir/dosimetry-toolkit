@@ -102,13 +102,13 @@ def checked_grid(m, path):
     return grid
 
 
-def run_field(m, out, name, histories, seed, app):
-    folder = Path(out) / name
+def run_field(m, out, name, histories, seed, app, *, folder=None, seed_pair=None):
+    folder = Path(out) / name if folder is None else Path(folder)
     src = folder / "model.egsinp"
     scorer = "synthetic_" + name
     dose = folder / (scorer + ".3ddose")
     log = folder / "engine.log"
-    seeds = seeds_for(name, seed)
+    seeds = seeds_for(name, seed) if seed_pair is None else seed_pair
     if src.read_text() != render(m, name, histories, seeds):
         raise ValueError("Staged model differs from the requested simulation")
     if dose.exists() or log.exists():

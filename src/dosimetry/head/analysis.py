@@ -13,8 +13,8 @@ from .model import load_model
 from .transport import check_log, checked_grid, digest, write_json
 
 
-def read_case(m, out, name):
-    folder = Path(out) / name
+def read_case(m, out, name, *, folder=None):
+    folder = Path(out) / name if folder is None else Path(folder)
     run = json.loads((folder / "run.json").read_text())
     deck = folder / "model.egsinp"
     dose = folder / ("synthetic_" + name + ".3ddose")

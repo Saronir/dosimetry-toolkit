@@ -1,4 +1,38 @@
-# Dosimetry toolkit v0.5.0
+# Dosimetry toolkit v0.6.1
+
+## Moving MLC convergence
+
+The [study guide and results](simulations/motion/study/README.md) cover statistical noise, motion discretization, individual gap profiles and beam-off travel. Version 0.6.1 includes the midpoint fix from v0.6.0. The default launcher uses this source directory even if the active environment has another toolkit version installed.
+
+From the toolkit root with NumPy and Matplotlib, preview all three deliveries. This needs no Git setup or EGSnrc.
+
+```bash
+conda activate dosimetry
+bash run-mlc-study.sh preview --pattern all
+```
+
+With the EGSnrc environment sourced and egs_app built, add transport and verify the resulting 987 scores. If the simulation stops, repeat the resume command.
+
+```bash
+bash run-mlc-study.sh resume
+bash run-mlc-study.sh check
+```
+
+For a fresh run in a new folder, use `OUT=results/another-run bash run-mlc-study.sh run --pattern all`. Inspect `convergence.png`, `by_gap.csv` and `history.csv` in the output folder. Run `bash run-mlc-study.sh view bands` to open the synthetic motion in the existing [Qt viewer](tools/linac-viewer/README.md). This is fixed-gantry software testing only.
+
+![The full synthetic MLC convergence study](simulations/motion/study/convergence.png)
+
+## Synthetic moving leaves
+
+Test a sliding gap, four gap widths and a five-position picket fence with a fixed gantry. The [moving MLC guide](simulations/motion/README.md) explains the geometry, optional EGSnrc runs and independent readback checks. These examples use an invented head for software testing only.
+
+```bash
+conda activate dosimetry
+python -m pip install -e .
+python -m dosimetry motion --out results/motion
+```
+
+Open `results/motion/motion.png` for the opening maps. The [reference figure](simulations/motion/motion.png) also shows water transport from 53 EGSnrc jobs.
 
 ## Synthetic linac and Monte Carlo tests
 

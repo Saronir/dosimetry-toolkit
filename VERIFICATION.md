@@ -1,4 +1,18 @@
-# Verification of toolkit v0.5.0
+# Verification of toolkit v0.6.1
+
+The [convergence study](simulations/motion/study/README.md) includes the results and exact definitions. A full run using all three patterns completed 45 deliveries and 987 native egs_app states. The extracted archive was verified by regenerating the input decks, rereading the individual 3ddose files, independently recombining them and comparing the tables. The packaged results include three independent runs per condition. There is no machine or clinical validation.
+
+The local suite passed with native tests enabled, including the v0.6 midpoint regression, independent integer opening checks, fixed-region statistics, seed uniqueness, restart and tampering tests. The Qt viewer was built with Qt 5 and used in offscreen mode to open each of the three generated synthetic trajectories. The `bands` midpoint image matched the snapshot opened directly from the reference simulation's machine and delivery files.
+
+```bash
+DOSIMETRY_TEST_EGS=1 python -m pytest -q
+```
+
+## Moving leaf tests from v0.6.0
+
+The [moving leaf tests](simulations/motion/README.md#reference-run) cover exact exposure, simulated beam holds, sampled transport and dose readback. The full Python test suite passed with native EGSnrc tests enabled, including the earlier static cases.
+
+## Static head tests from v0.5.0
 
 See the [synthetic linac verification](simulations/synthetic_head/VERIFICATION.md) for the current Monte Carlo results, engine version, geometry checks and limitations. The earlier RT Plan checks follow below.
 
