@@ -1,0 +1,35 @@
+{
+  "schema": "dosimetry.water_photons.v1",
+  "provenance": "synthetic",
+  "machine_id": "DEMO",
+  "beam_id": "6X-test",
+  "mode": "flattened",
+  "measurement_date": "2026-01-01",
+  "setup": {
+    "medium": "water",
+    "ssd_mm": 1000,
+    "depth_mm": 100,
+    "field_at_surface_mm": [100, 100],
+    "central_axis": true
+  },
+  "calibration": {
+    "method": "A19_TG51",
+    "chamber_serial": "SIM-A19",
+    "electrometer_id": "SIM-meter",
+    "certificate_id": "FABRICATED",
+    "ndw_co60_Gy_per_nC": 0.048,
+    "dd10x_percent": 67.0,
+    "temperature_C": 21.8,
+    "pressure_kPa": 100.8,
+    "MU_per_reading": 100,
+    "high_V": -300,
+    "low_V": -150,
+    "high_nC": [-13.900, -13.901, -13.899],
+    "opposite_nC": [13.885],
+    "low_nC": [-13.856],
+    "polarity_policy": "correct_to_mean",
+    "Pelec": 1.0001,
+    "Pleak": 1.0000,
+    "Prp": "profile_x"
+  }
+}

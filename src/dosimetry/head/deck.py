@@ -60,6 +60,46 @@ def _placement(gantry, collimator=0):
     return block("transformation", f"rotation = 0 {beta:.17g} {gamma:.17g}")
 
 
+def focused_collimators(*, layers, h, jaws, tips, edges, ax, ay, sad, ssd, metal=W, air=AIR):
+    """Finite focused jaw and MLC slabs. Distances in mm, ssd is focus to local origin."""
+    g = []
+
+    def slab(component, dimensions, openings):
+        limits = [d - ssd for d in layers[component]]
+        g.append(xyz(component + "_body", [-h, h], [-h, h], limits, metal))
+        g.append(
+            geo(
+                component,
+                "ndgeometry",
+                f"dimensions = {component}_body {dimensions}",
+                "hownear method = 1",
+                material(f"{metal} {air}", *openings),
+            )
+        )
+
+    for jaw, axis, limits in [("y_jaw", ay, jaws[2:]), ("x_jaw", ax, jaws[:2])]:
+        g.append(planes(jaw + "_opening", axis, limits, sad, ssd))
+        slab(jaw, jaw + "_opening", ["0 1"])
+
+    # Partition the whole MLC by unique focused tip planes. A region
+    # is air only between the two tips of its own row, tungsten elsewhere.
+    cuts = sorted({t for pair in tips if pair[0] < pair[1] for t in pair})
+    if cuts:
+        g.append(planes("tips", ax, cuts, sad, ssd))
+        g.append(planes("rows", ay, edges, sad, ssd))
+        openings = []
+        for i, (left, right) in enumerate(tips):
+            if left < right:
+                # Each IPlanes has 2N sectors, with the forward intervals first.
+                start = i * 2 * len(cuts)
+                first, last = start + cuts.index(left), start + cuts.index(right) - 1
+                openings.append(f"{first} {last} 1")
+        slab("mlc", "tips rows", openings)
+    else:
+        g.append(xyz("mlc", [-h, h], [-h, h], [v - ssd for v in layers["mlc"]], metal))
+    return g
+
+
 def geometry(m, name, *, gantry=None, phantom=None):
     f, p = m["fields"][name], m["primary"]
     sad, ssd = m["sad_mm"], m["water"]["ssd_mm"]
@@ -118,39 +158,11 @@ def geometry(m, name, *, gantry=None, phantom=None):
         )
     )
 
-    def slab(component, dimensions, openings):
-        limits = [d - ssd for d in m[component + "_z_mm"]]
-        g.append(xyz(component + "_body", [-h, h], [-h, h], limits, W))
-        g.append(
-            geo(
-                component,
-                "ndgeometry",
-                f"dimensions = {component}_body {dimensions}",
-                "hownear method = 1",
-                material(f"{W} {AIR}", *openings),
-            )
-        )
-
-    for jaw, axis, limits in [("y_jaw", ay, f["jaws_mm"][2:]), ("x_jaw", ax, f["jaws_mm"][:2])]:
-        g.append(planes(jaw + "_opening", axis, limits, sad, ssd))
-        slab(jaw, jaw + "_opening", ["0 1"])
-
-    # Partition the whole MLC by unique focused tip planes. A region
-    # is air only between the two tips of its own row, tungsten elsewhere.
-    cuts = sorted({t for pair in f["tips_mm"] if pair[0] < pair[1] for t in pair})
-    if cuts:
-        g.append(planes("tips", ax, cuts, sad, ssd))
-        g.append(planes("rows", ay, m["leaf_edges_mm"], sad, ssd))
-        openings = []
-        for i, (left, right) in enumerate(f["tips_mm"]):
-            if left < right:
-                # Each IPlanes has 2N sectors, with the forward intervals first.
-                start = i * 2 * len(cuts)
-                first, last = start + cuts.index(left), start + cuts.index(right) - 1
-                openings.append(f"{first} {last} 1")
-        slab("mlc", "tips rows", openings)
-    else:
-        g.append(xyz("mlc", [-h, h], [-h, h], [v - ssd for v in m["mlc_z_mm"]], W))
+    g.extend(focused_collimators(
+        layers={k: m[k + "_z_mm"] for k in ("y_jaw", "x_jaw", "mlc")},
+        h=h, jaws=f["jaws_mm"], tips=f["tips_mm"], edges=m["leaf_edges_mm"],
+        ax=ax, ay=ay, sad=sad, ssd=ssd,
+    ))
     placed = ["water" if phantom is None else "phantom"]
     for part in ("primary", "y_jaw", "x_jaw", "mlc"):
         c = 0 if part == "primary" else f["collimator_deg"]

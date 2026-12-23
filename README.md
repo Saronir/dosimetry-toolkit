@@ -1,5 +1,39 @@
 # Dosimetry Toolkit v0.8.0
 
+## TrueBeam 6X water validation
+
+Run [water-study](simulations/beam/WATER.md) to score a 30 cm water tank through the same static jaws and MLC. It exports a full PDD, X and Y profiles at six depths, paired uncertainty estimates and optional comparisons to normalized scans. Separate diagnostics cover lateral charged-particle transport, geometric source visibility and water averaging over the A19 cavity.
+
+See the [water benchmark guide](simulations/beam/WATER_BENCHMARK.md) for all six IAEA files, shared X/Y normalization, peak estimation and paired comparisons of analogue transport, directional splitting, regional XCSE and their combination.
+
+## TrueBeam 6X phase space
+
+See the [TrueBeam 6X setup and run guide](simulations/beam/TRUEBEAM.md) for the paired IAEA downloads, a static jaw and 60-pair MLC model, and matched A19 scoring. The research model reports Gy per phase-space record and approximate uncertainties from disjoint record batches.
+
+```bash
+export PYTHONPATH="$PWD/src"
+python -m dosimetry a19-study --truebeam ~/Downloads/Varian_TrueBeam6MV_02.IAEAphsp \
+    --run --workers 4 --out results/a19-6x
+```
+
+## Correlated A19 transport
+
+Run the [matched EGSnrc study](simulations/beam/MATCHED.md) to compare a central water cube, the same water averaged over the A19 collecting volume and the air cavity of the modelled chamber. Each repeat uses one shared particle history stream, local cross-section enhancement and all three correlated dose ratios. The runner writes comparison and convergence plots automatically.
+
+```bash
+PYTHONPATH=src python -m dosimetry a19-study --run --workers 4 --out results/a19-smoke
+```
+
+## Photon reference measurements and A19 chamber (development)
+
+Import normalized water scans and independent output or A19 charge readings. Convert one matched static reference grid to Gy/MU and export a separate EGSnrc chamber model. The [beam guide](simulations/beam/README.md) covers the blank measurement template, certificate conventions, verification and model limits. These research commands leave the synthetic head, CT and arc scores unchanged.
+
+```bash
+PYTHONPATH=src python -m dosimetry beam-reference simulations/beam/synthetic.json \
+    --scans simulations/beam/scans.csv --out results/beam-demo
+PYTHONPATH=src python -m dosimetry a19 --out results/chamber
+```
+
 ## CT voxel phantoms
 
 Open a synthetic CT phantom with accumulated EGSnrc dose in the rotating linac viewer. The demo uses the v0.7 synthetic head and the same delivery as the water control. The [CT guide](simulations/ct/README.md) covers DICOM intake, fitting a mass-density curve from known inserts, material assignment, checks and limitations. The bundled calibration is illustrative and the head remains uncommissioned.
@@ -38,6 +72,17 @@ With EGSnrc sourced, run and check a new experiment. The [arc guide](simulations
 WORKERS=6 bash run-arc.sh run
 bash run-arc.sh check
 bash run-arc.sh view results/arc
+```
+
+## Adaptive MLC sampling
+
+Compare uniform midpoints, random positions, stratified random positions and adaptive midpoints at the same aperture count and history budget. The [sampling guide](simulations/mlc_sampling/README.md) explains the opening integral, independent EGSnrc reference, split runs and comparison plots.
+
+```bash
+bash run-mlc-sampling.sh preview --pattern bands --states 25
+# With the EGSnrc environment loaded
+bash run-mlc-sampling.sh resume
+bash run-mlc-sampling.sh check
 ```
 
 ## Moving MLC convergence

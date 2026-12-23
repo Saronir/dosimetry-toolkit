@@ -1,0 +1,20 @@
+{
+  "machine_id": "DEMO",
+  "beam_id": "6X-test",
+  "mode": "flattened",
+  "setup": {
+    "medium": "water",
+    "ssd_mm": 1000,
+    "depth_mm": 100,
+    "field_at_surface_mm": [
+      100,
+      100
+    ],
+    "central_axis": true
+  },
+  "provenance": "synthetic",
+  "schema": "dosimetry.static_water.v1",
+  "model_id": "FABRICATED-demo-dose",
+  "normalization": "fabricated_test_values",
+  "sha256": "76a75282701b7104a38a5b7b39ea30bf21e8a815e9b8840fb44845dc5f976689"
+}

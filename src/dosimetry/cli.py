@@ -134,12 +134,20 @@ def main():
     from .convergence import convergence
     b=sub.add_parser('convergence',help='Compare matching dose grids from different history counts')
     b.add_argument('files',type=Path,nargs='+'); b.add_argument('--histories',type=int,nargs='+',required=True); b.add_argument('--out',type=Path,required=True); b.add_argument('--threshold',type=float,default=.5); b.add_argument('--detector-width',type=float,default=1.5); b.set_defaults(func=convergence)
+    from .beam.cli import register as register_beam
+    register_beam(sub)
+    from .beam.matched_cli import register_matched
+    register_matched(sub)
+    from .beam.water_cli import register_water
+    register_water(sub)
     from .head.cli import register
     register(sub)
     from .head.motion_cli import register_motion
     register_motion(sub)
     from .head.study_cli import register_study
     register_study(sub)
+    from .head.sampling_cli import register_sampling
+    register_sampling(sub)
     from .head.arc_cli import register_arc
     register_arc(sub)
     from .head.ct_cli import register_ct

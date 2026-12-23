@@ -1,0 +1,9 @@
+"SPDX-License-Identifier: AGPL-3.0-or-later"
+"Based on the per-step XCSE hook in NRC EGSnrc egs_chamber.macros."
+REPLACE {$RAYLEIGH-CORRECTION;} WITH {;
+    IF (IRAYLR(IRL).EQ.1) [
+        $EVALUATE COHFAC USING COHE(GLE);
+        GMFP=GMFP*COHFAC;
+    ]
+    call water_xcse(gmfp);
+};

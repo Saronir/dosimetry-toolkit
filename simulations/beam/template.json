@@ -1,0 +1,38 @@
+{
+  "schema": "dosimetry.water_photons.v1",
+  "provenance": "measured",
+  "machine_id": "",
+  "beam_id": "",
+  "mode": "",
+  "measurement_date": "",
+  "setup": {
+    "medium": "water",
+    "ssd_mm": 1000,
+    "depth_mm": 100,
+    "field_at_surface_mm": [
+      100,
+      100
+    ],
+    "central_axis": true
+  },
+  "calibration": {
+    "method": "A19_TG51",
+    "chamber_serial": null,
+    "electrometer_id": null,
+    "certificate_id": null,
+    "ndw_co60_Gy_per_nC": null,
+    "dd10x_percent": null,
+    "temperature_C": null,
+    "pressure_kPa": null,
+    "MU_per_reading": null,
+    "high_V": null,
+    "low_V": null,
+    "high_nC": [],
+    "opposite_nC": [],
+    "low_nC": [],
+    "polarity_policy": null,
+    "Pelec": null,
+    "Pleak": null,
+    "Prp": null
+  }
+}

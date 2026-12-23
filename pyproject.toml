@@ -22,3 +22,4 @@ pythonpath = ["src", "tools/rtplan", "tools/trajectory", "tools/delivery", "tool
 
 [tool.setuptools.package-data]
 "dosimetry.head" = ["probe.cpp"]
+"dosimetry.beam" = ["water_score.cpp", "water_vr.cpp", "water_vr.macros"]
